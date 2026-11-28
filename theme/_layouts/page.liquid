@@ -10,6 +10,18 @@ layout: default
 
 <div class="post">
   <header class="post-header">
+    {% if page.header_image %}
+      <img
+        src="{{ page.header_image | relative_url }}"
+        class="post-header__photo z-depth-1 rounded"
+        alt="{{ page.header_image_alt | escape }}"
+        loading="eager"
+        {% if page.header_image_title %}
+          data-image-zoomable
+          data-image-title="{{ page.header_image_title | escape }}"
+        {% endif %}
+      >
+    {% endif %}
     <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-description">{{ page.description }}</p>
     {% if page.collection == 'projects' %}

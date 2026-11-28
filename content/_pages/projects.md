@@ -5,11 +5,34 @@ permalink: /projects/
 description: Research and development projects across computational neuroscience, connectomics, and embodied robotics.
 nav: true
 nav_order: 2
+header_image: /assets/img/robotics/ramiro-robots.jpg
+header_image_alt: "Ramiro Plüss in the lab with the hexapod, the mecanum platform and the animatronic robot"
+header_image_title: "Me with my robotic models in the lab at ITBA."
 display_categories:
   - "Research & Reference Figures"
   - "Robotics Prototypes & Evolution"
 horizontal: false
 _styles: |
+  .projects-intro {
+    margin-bottom: 0.5rem;
+  }
+  .projects-intro::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+  .post-header__photo {
+    cursor: zoom-in;
+    float: right;
+    width: 240px;
+    max-width: 35%;
+    margin: 0.4rem 0 0 2rem;
+  }
+  @media (max-width: 767.98px) {
+    .post-header__photo {
+      display: none;
+    }
+  }
   @media (min-width: 1200px) {
     .container.mt-5[role='main'] {
       max-width: 1280px;
@@ -306,6 +329,14 @@ _styles: |
 ---
 
 <!-- pages/projects.md -->
+<div class="projects-intro">
+  <p>
+    My projects follow two complementary threads. On the computational side, I develop network and connectome-based models, analysis pipelines and visualization tools, working with larval and adult <em>Drosophila</em> and with human brain data.
+  </p>
+  <p>
+    On the robotics side, I design and build bioinspired prototypes, from a hexapod walker and an expressive animatronic head to an omni-directional mecanum platform and a Theo Jansen linkage walker, to test ideas about motor control and embodiment in hardware. Some of these projects are published papers; others are ongoing work or tools I built along the way.
+  </p>
+</div>
 <div class="projects">
 {% if site.enable_project_categories and page.display_categories %}
   <!-- Display categorized projects -->
@@ -319,7 +350,7 @@ _styles: |
 
 {% if category == "Robotics Prototypes & Evolution" %}
 
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">
     {% assign robotics_groups = sorted_projects | map: "robotics_group" | uniq %}
     {% for group_key in robotics_groups %}
       {% if group_key %}
