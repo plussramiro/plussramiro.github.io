@@ -22,13 +22,14 @@ _styles: |
 
   .research-date-badge {
     display: inline-block;
-    background-color: var(--global-theme-color);
-    color: var(--global-card-bg-color);
-    font-weight: 700;
-    font-size: 0.93rem;
-    line-height: 1;
-    border-radius: 0.2rem;
-    padding: 0.26rem 0.56rem;
+    color: var(--global-text-color-light);
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    padding: 0 0 0.2rem;
+    border-bottom: 1px solid var(--global-divider-color);
   }
 
   .research-carousel {
@@ -94,15 +95,43 @@ _styles: |
 **Bioinspired Robotics Laboratory (ITBA)**
 
 <div class="profile float-right">
-  <img
-    src="{{ '/assets/img/research-group/br_lab/lab-gleiser.jpeg' | relative_url }}"
-    class="img-fluid z-depth-1 rounded teaching-zoomable"
-    alt="Lab activities collage"
-    loading="eager"
-    data-zoom-group="current-research-group"
-    data-zoom-title="Lab activities in computational neuroscience and bioinspired robotics"
-  >
-  <p class="caption">Photos from lab activities and project demonstrations.</p>
+  <div id="itba-group-carousel" class="carousel slide carousel-fade research-carousel z-depth-1" data-ride="carousel" data-interval="false">
+    <ol class="carousel-indicators">
+      <li data-target="#itba-group-carousel" data-slide-to="0" class="active"></li>
+      <li data-target="#itba-group-carousel" data-slide-to="1"></li>
+    </ol>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img
+          src="{{ '/assets/img/research-group/br_lab/ramiro-gleiser.jpg' | relative_url }}"
+          class="d-block w-100 teaching-zoomable"
+          alt="Ramiro Plüss with Pablo Martín Gleiser and the lab's robots at ITBA"
+          loading="eager"
+          data-zoom-group="current-research-group"
+          data-zoom-title="With Pablo Martín Gleiser and the lab's robots at ITBA."
+        >
+      </div>
+      <div class="carousel-item">
+        <img
+          src="{{ '/assets/img/research-group/br_lab/lab-gleiser.jpeg' | relative_url }}"
+          class="d-block w-100 teaching-zoomable"
+          alt="Lab activities collage"
+          loading="lazy"
+          data-zoom-group="current-research-group"
+          data-zoom-title="Lab activities in computational neuroscience and bioinspired robotics"
+        >
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#itba-group-carousel" role="button" data-slide="prev" aria-label="Previous slide">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#itba-group-carousel" role="button" data-slide="next" aria-label="Next slide">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+  <p class="caption">With my advisor at the ITBA lab, and photos from lab activities and project demonstrations.</p>
 </div>
 
 I began working with Pablo Martin Gleiser in March 2022 during my undergraduate Physics thesis at the National University of Rosario (UNR), initially through remote collaboration, and continued this work in July 2023 as part of my PhD at ITBA. My current research focuses on connectomics-driven embodied robotics, with broader interests in adaptive networks, neural dynamics, and structure-dynamics-behavior relationships. In parallel, I develop bioinspired robotic platforms as experimental testbeds for closed-loop sensorimotor interaction and robust embodied control.
