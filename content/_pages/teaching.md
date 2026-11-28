@@ -29,13 +29,14 @@ _styles: |
 
   .teaching-date-badge {
     display: inline-block;
-    background-color: var(--global-theme-color);
-    color: var(--global-card-bg-color);
-    font-weight: 700;
-    font-size: 0.95rem;
-    line-height: 1;
-    border-radius: 0.2rem;
-    padding: 0.28rem 0.58rem;
+    color: var(--global-text-color-light);
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    padding: 0 0 0.2rem;
+    border-bottom: 1px solid var(--global-divider-color);
   }
 
   @media (max-width: 767.98px) {
@@ -44,8 +45,7 @@ _styles: |
     }
 
     .teaching-date-badge {
-      font-size: 0.86rem;
-      padding: 0.24rem 0.52rem;
+      font-size: 0.95rem;
     }
   }
 ---

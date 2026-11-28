@@ -248,6 +248,22 @@ ul.timeline li::before {
   }
 }
 
+/* Date labels (CV, Affiliations, Repositories): small-caps text with a hairline
+   below instead of MDB's red box. Matches the dates on Research Experience. */
+.badge.danger-color-dark {
+  background-color: transparent !important;
+  color: var(--global-text-color-light) !important;
+  box-shadow: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--global-divider-color);
+  padding: 0 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 600 !important;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+
 
 @media (min-width: 992px) {
   .container.cv-page-container {

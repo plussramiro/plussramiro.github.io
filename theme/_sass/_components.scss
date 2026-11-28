@@ -103,9 +103,10 @@ ul.task-list input[type="checkbox"] {
       background-color: inherit;
       border-color: var(--global-divider-color);
 
+      // Date labels: no box (see .badge.danger-color-dark in _cv.scss)
       .badge {
-        color: var(--global-card-bg-color) !important;
-        background-color: var(--global-theme-color) !important;
+        color: var(--global-text-color-light) !important;
+        background-color: transparent !important;
       }
     }
   }
