@@ -273,6 +273,19 @@ ul.task-list input[type="checkbox"] {
 
 // Social (bottom)
 
+// "CV + download" icon (assets/img/icons/cv-download.svg), drawn with a mask so
+// it takes the text color like the font icons next to it
+.icon-cv-download {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: var(--global-text-color);
+  -webkit-mask: url("../img/icons/cv-download.svg") center / contain no-repeat;
+  mask: url("../img/icons/cv-download.svg") center / contain no-repeat;
+  transition: background-color 0.2s ease-in-out;
+}
+
 .social {
   text-align: center;
 
@@ -307,6 +320,10 @@ ul.task-list input[type="checkbox"] {
 
         i::before {
           color: var(--global-theme-color);
+        }
+
+        .icon-cv-download {
+          background-color: var(--global-theme-color);
         }
       }
     }
