@@ -376,11 +376,13 @@
               <button
                 id="light-toggle"
                 type="button"
-                title="Change theme"
+                title="Switch between light and dark mode"
+                aria-label="Switch between light and dark mode"
               >
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+                <span class="theme-switch" aria-hidden="true">
+                  <span class="theme-switch__opt theme-switch__opt--light"><i class="fa-solid fa-sun"></i></span>
+                  <span class="theme-switch__opt theme-switch__opt--dark"><i class="fa-solid fa-moon"></i></span>
+                </span>
               </button>
             </li>
           {% endif %}
