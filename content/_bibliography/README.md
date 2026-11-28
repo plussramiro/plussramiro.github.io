@@ -1,12 +1,12 @@
 # Publication formats
 
-The active bibliography is `papers.bib`. Home's selected publications and the Publications page share `_layouts/bib.liquid`.
+The active bibliography is `papers.bib`. Home's selected publications and the Publications page share `theme/_layouts/bib.liquid`.
 
 ## arXiv format (preserved)
 
 The arXiv style remains available for future preprints:
 
-- Badge: `abbr = {arXiv}` uses the red `#b31b1b` color and the arXiv link defined in `_data/venues.yml`.
+- Badge: `abbr = {arXiv}` uses the red `#b31b1b` color and the arXiv link defined in `content/_data/venues.yml`.
 - Cover: `preview = {arxiv.png}` uses `assets/img/publication_preview/arxiv.png`.
 - Button: `arxiv = {2505.11437}` produces an arXiv abstract-page link.
 - `selected = {true}` also displays the entry on Home.
@@ -31,6 +31,6 @@ For a new preprint, copy this structure into `papers.bib` with a unique citation
 
 ## Coauthor links and citation counts
 
-Scholar profile links come from `_data/coauthors.yml`. First-name variants must match the BibTeX author names, including middle names.
+Scholar profile links come from `content/_data/coauthors.yml`. First-name variants must match the BibTeX author names, including middle names.
 
-Scholar badge counts come from `_data/citations.yml`; they are stored values, not live requests to Scholar. On September 29, 2026, the Hemispheric-Specific Coupling count was updated to 2 using the author's supplied Scholar screenshot. Other counts were left unchanged.
+Scholar badge counts come from `content/_data/citations.yml`; they are stored values, not live requests to Scholar. On September 29, 2026, the Hemispheric-Specific Coupling count was updated to 2 using the author's supplied Scholar screenshot. Other counts were left unchanged.

@@ -142,6 +142,13 @@ newsletter:
 # Collections
 # -----------------------------------------------------------------------------
 
+# Repository layout: content/ holds what you edit, theme/ the al-folio design.
+collections_dir: content
+data_dir: content/_data
+layouts_dir: theme/_layouts
+includes_dir: theme/_includes
+plugins_dir: theme/_plugins
+
 collections:
   books:
     output: true
@@ -172,7 +179,7 @@ kramdown:
       start_line: 1
 
 # Includes & excludes
-include: ["_pages", "_scripts"]
+include: ["_pages", "_scripts"]  # content/_pages, theme/_scripts
 exclude:
   # build output and local tooling
   - docs/
@@ -181,8 +188,6 @@ exclude:
   - bin/
   - Gemfile
   - Gemfile.lock
-  - package.json
-  - package-lock.json
   - requirements.txt
   # repo documentation (not part of the website)
   - README.md
@@ -222,6 +227,7 @@ defaults:
       sitemap: false
 
 sass:
+  sass_dir: theme/_sass
   style: compressed
 
 # -----------------------------------------------------------------------------
@@ -268,7 +274,7 @@ scholar:
   style: apa
   locale: en
 
-  source: /_bibliography/
+  source: /content/_bibliography/
   bibliography: papers.bib
   bibliography_template: bib
   # Note: if you have latex math in your bibtex, the latex filter
@@ -287,7 +293,7 @@ scholar:
   group_order: descending
 
 # Display different badges withs stats for your publications
-# Customize badge behavior in _layouts/bib.liquid
+# Customize badge behavior in theme/_layouts/bib.liquid
 enable_publication_badges:
   altmetric: true # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
   dimensions: true # Dimensions badge (Customization options: https://badge.dimensions.ai/)

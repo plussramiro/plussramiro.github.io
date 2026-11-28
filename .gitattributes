@@ -1,2 +1,2 @@
-# Force LF line endings, needed for Docker to work on Windows
+# Force LF line endings for shell scripts (they run in Git Bash and CI)
 *.sh text eol=lf
