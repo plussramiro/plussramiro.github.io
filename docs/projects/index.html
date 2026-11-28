@@ -96,7 +96,7 @@
 <!-- Fonts & Icons -->
 <link defer rel="stylesheet" href="/assets/css/academicons.min.css">
 <link defer rel="stylesheet" href="/assets/css/scholar-icons.css">
-<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&amp;family=Material+Icons&amp;display=swap">
 
 <!-- Code Syntax Highlighting -->
 <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css" media="" id="highlight_theme_light">
@@ -317,6 +317,8 @@
 
           <!-- Other pages -->
           
+          
+            
           
             
           
@@ -794,7 +796,27 @@
         
   <!-- Page/Post style -->
   <style type="text/css">
-    @media (min-width: 1200px) {
+    .projects-intro {
+  margin-bottom: 0.5rem;
+}
+.projects-intro::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.post-header__photo {
+  cursor: zoom-in;
+  float: right;
+  width: 240px;
+  max-width: 35%;
+  margin: 0.4rem 0 0 2rem;
+}
+@media (max-width: 767.98px) {
+  .post-header__photo {
+    display: none;
+  }
+}
+@media (min-width: 1200px) {
   .container.mt-5[role='main'] {
     max-width: 1280px;
   }
@@ -876,28 +898,59 @@
   max-width: 74%;
 }
 
+/* Video link: play icon in a circle + small-caps label, no button box */
 .robotics-video-link {
   position: relative;
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  vertical-align: middle;
+  gap: 0.45rem;
+  flex-shrink: 0;
   white-space: nowrap;
-  min-height: 2rem;
-  min-width: 7.6rem;
-  font-size: 0.76rem;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
   line-height: 1;
-  padding: 0.35rem 0.75rem;
-  border-radius: 0.35rem;
   pointer-events: auto;
-  text-align: center;
-  transform: translateY(1px);
+  text-decoration: none;
 }
 
-.robotics-video-link__text {
-  position: relative;
-  top: 5px;
+.robotics-video-link span,
+.robotics-video-link i {
+  color: #fff;
+}
+
+.robotics-video-link__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  font-size: 0.58rem;
+  padding-left: 2px; /* optical centering of the triangle */
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.robotics-video-link:hover,
+.robotics-video-link:focus {
+  color: #fff;
+  text-decoration: none;
+}
+
+.robotics-video-link:hover .robotics-video-link__icon,
+.robotics-video-link:focus .robotics-video-link__icon {
+  background-color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+}
+
+.robotics-video-link:hover .robotics-video-link__text,
+.robotics-video-link:focus .robotics-video-link__text {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .robotics-group-card .carousel-control-prev,
@@ -905,8 +958,11 @@
   width: 11%;
 }
 
+/* Slide dots at the top of the image, clear of the caption and play link */
 .robotics-group-card .carousel-indicators {
-  margin-bottom: 0.2rem;
+  top: 0.6rem;
+  bottom: auto;
+  margin-bottom: 0;
 }
 
 .robotics-group-card .carousel-indicators li {
@@ -1048,11 +1104,6 @@
 }
 
 @media (max-width: 767.98px) {
-  .robotics-video-link {
-    min-height: 2.2rem;
-    min-width: 8rem;
-    padding: 0.42rem 0.8rem;
-  }
 
   .research-image-modal__footer {
     gap: 0.42rem;
@@ -1093,6 +1144,9 @@
 
 <div class="post">
   <header class="post-header">
+    
+      <img src="/assets/img/robotics/ramiro-robots.jpg" class="post-header__photo z-depth-1 rounded" alt="Ramiro Plüss in the lab with the hexapod, the mecanum platform and the animatronic robot" loading="eager" data-image-zoomable data-image-title="Me with my robotic models in the lab at ITBA.">
+    
     <h1 class="post-title">Projects</h1>
     <p class="post-description">Research and development projects across computational neuroscience, connectomics, and embodied robotics.</p>
     
@@ -1105,6 +1159,14 @@
 
   <article>
     <!-- pages/projects.md -->
+<div class="projects-intro">
+  <p>
+    My projects follow two complementary threads. On the computational side, I develop network and connectome-based models, analysis pipelines and visualization tools, working with larval and adult <em>Drosophila</em> and with human brain data.
+  </p>
+  <p>
+    On the robotics side, I design and build bioinspired prototypes, from a hexapod walker and an expressive animatronic head to an omni-directional mecanum platform and a Theo Jansen linkage walker, to test ideas about motor control and embodiment in hardware. Some of these projects are published papers; others are ongoing work or tools I built along the way.
+  </p>
+</div>
 <div class="projects">
 
   <!-- Display categorized projects -->
@@ -1434,7 +1496,7 @@
 
 
 
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">
     
     
       
@@ -1468,8 +1530,9 @@
 
                     <div class="robotics-slide-overlay">
                       <p class="robotics-slide-title">Hexapod Joystick Control - Natural Motions</p>
-                      <a class="btn btn-primary robotics-video-link" href="https://www.youtube.com/shorts/3WHSHeuxowA" data-project-category="robotics-prototypes-evolution" data-project-title="Hexapod Robotic Model | Joystick control - Natural motions" data-video-title="Hexapod Joystick Control - Natural Motions" data-video-caption="Arduino-based controller - Joystick control with natural motions - Duration: 54 s" data-video-source-label="Credits / inspiration: markwtech (open CAD + code)" data-video-source-url="https://www.instructables.com/Hexapod-Robot/" data-zoom-image="" rel="external nofollow noopener" target="_blank">
-                        <span class="robotics-video-link__text">See video demo</span>
+                      <a class="robotics-video-link" href="https://www.youtube.com/shorts/3WHSHeuxowA" data-project-category="robotics-prototypes-evolution" data-project-title="Hexapod Robotic Model | Joystick control - Natural motions" data-video-title="Hexapod Joystick Control - Natural Motions" data-video-caption="Arduino-based controller - Joystick control with natural motions - Duration: 54 s" data-video-source-label="Credits / inspiration: markwtech (open CAD + code)" data-video-source-url="https://www.instructables.com/Hexapod-Robot/" data-zoom-image="" rel="external nofollow noopener" target="_blank">
+                        <span class="robotics-video-link__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                        <span class="robotics-video-link__text">Watch demo</span>
                       </a>
                     </div>
                   </div>
@@ -1496,8 +1559,9 @@
 
                     <div class="robotics-slide-overlay">
                       <p class="robotics-slide-title">Hexapod Gaits | Tripod, Ripple &amp; Wave</p>
-                      <a class="btn btn-primary robotics-video-link" href="https://www.youtube.com/watch?v=jcXTx5d4pRY" data-project-category="robotics-prototypes-evolution" data-project-title="Hexapod Robotic Model | Gaits (Tripod, Ripple &amp; Wave)" data-video-title="Hexapod Gaits | Tripod, Ripple &amp; Wave" data-video-caption="Silent demo - Arduino-based controller - 18 servos (3 per leg) - Gaits: tripod, ripple &amp; wave" data-video-source-label="Special thanks to markwtech" data-video-source-url="https://www.instructables.com/Hexapod-Robot/" data-zoom-image="/assets/img/robotics/hexapod1_zoom.jpg?v=2" rel="external nofollow noopener" target="_blank">
-                        <span class="robotics-video-link__text">See video demo</span>
+                      <a class="robotics-video-link" href="https://www.youtube.com/watch?v=jcXTx5d4pRY" data-project-category="robotics-prototypes-evolution" data-project-title="Hexapod Robotic Model | Gaits (Tripod, Ripple &amp; Wave)" data-video-title="Hexapod Gaits | Tripod, Ripple &amp; Wave" data-video-caption="Silent demo - Arduino-based controller - 18 servos (3 per leg) - Gaits: tripod, ripple &amp; wave" data-video-source-label="Special thanks to markwtech" data-video-source-url="https://www.instructables.com/Hexapod-Robot/" data-zoom-image="/assets/img/robotics/hexapod1_zoom.jpg?v=2" rel="external nofollow noopener" target="_blank">
+                        <span class="robotics-video-link__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                        <span class="robotics-video-link__text">Watch demo</span>
                       </a>
                     </div>
                   </div>
@@ -1524,8 +1588,9 @@
 
                     <div class="robotics-slide-overlay">
                       <p class="robotics-slide-title">Hexapod | Servo offset calibration &amp; first steps</p>
-                      <a class="btn btn-primary robotics-video-link" href="https://www.youtube.com/watch?v=sP3aGM9wyew" data-project-category="robotics-prototypes-evolution" data-project-title="Hexapod Robotic Model | Servo offset calibration &amp; first steps" data-video-title="Hexapod | Servo offset calibration &amp; first steps" data-video-caption="18 servos - tripod gait - offsets tuned" data-video-source-label="Ref: Instructables" data-video-source-url="https://www.instructables.com/Hexapod-Robot/" data-zoom-image="" rel="external nofollow noopener" target="_blank">
-                        <span class="robotics-video-link__text">See video demo</span>
+                      <a class="robotics-video-link" href="https://www.youtube.com/watch?v=sP3aGM9wyew" data-project-category="robotics-prototypes-evolution" data-project-title="Hexapod Robotic Model | Servo offset calibration &amp; first steps" data-video-title="Hexapod | Servo offset calibration &amp; first steps" data-video-caption="18 servos - tripod gait - offsets tuned" data-video-source-label="Ref: Instructables" data-video-source-url="https://www.instructables.com/Hexapod-Robot/" data-zoom-image="" rel="external nofollow noopener" target="_blank">
+                        <span class="robotics-video-link__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                        <span class="robotics-video-link__text">Watch demo</span>
                       </a>
                     </div>
                   </div>
@@ -1588,8 +1653,9 @@
 
                     <div class="robotics-slide-overlay">
                       <p class="robotics-slide-title">Animatronic head + torso | Demo</p>
-                      <a class="btn btn-primary robotics-video-link" href="https://www.youtube.com/watch?v=LhsHS34h0lY" data-project-category="robotics-prototypes-evolution" data-project-title="Animatronic Robotic Model | Head + torso demo" data-video-title="Animatronic head + torso | Demo" data-video-caption="Head mechanics &amp; arms" data-video-source-label="Inspired by James Bruton" data-video-source-url="https://www.youtube.com/watch?v=tP919dwtG38" data-zoom-image="" rel="external nofollow noopener" target="_blank">
-                        <span class="robotics-video-link__text">See video demo</span>
+                      <a class="robotics-video-link" href="https://www.youtube.com/watch?v=LhsHS34h0lY" data-project-category="robotics-prototypes-evolution" data-project-title="Animatronic Robotic Model | Head + torso demo" data-video-title="Animatronic head + torso | Demo" data-video-caption="Head mechanics &amp; arms" data-video-source-label="Inspired by James Bruton" data-video-source-url="https://www.youtube.com/watch?v=tP919dwtG38" data-zoom-image="" rel="external nofollow noopener" target="_blank">
+                        <span class="robotics-video-link__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                        <span class="robotics-video-link__text">Watch demo</span>
                       </a>
                     </div>
                   </div>
@@ -1616,8 +1682,9 @@
 
                     <div class="robotics-slide-overlay">
                       <p class="robotics-slide-title">Dual-eye | Saccades &amp; blink</p>
-                      <a class="btn btn-primary robotics-video-link" href="https://www.youtube.com/watch?v=LXXqcms6eXk" data-project-category="robotics-prototypes-evolution" data-project-title="Animatronic Robotic Model | Dual-eye saccades &amp; blink" data-video-title="Dual-eye | Saccades &amp; blink" data-video-caption="Dual-eye robot head - PS2 joystick control + rotating base" data-video-source-label="Inspired by James Bruton" data-video-source-url="https://www.youtube.com/watch?v=jsXolwJskKM" data-zoom-image="" rel="external nofollow noopener" target="_blank">
-                        <span class="robotics-video-link__text">See video demo</span>
+                      <a class="robotics-video-link" href="https://www.youtube.com/watch?v=LXXqcms6eXk" data-project-category="robotics-prototypes-evolution" data-project-title="Animatronic Robotic Model | Dual-eye saccades &amp; blink" data-video-title="Dual-eye | Saccades &amp; blink" data-video-caption="Dual-eye robot head - PS2 joystick control + rotating base" data-video-source-label="Inspired by James Bruton" data-video-source-url="https://www.youtube.com/watch?v=jsXolwJskKM" data-zoom-image="" rel="external nofollow noopener" target="_blank">
+                        <span class="robotics-video-link__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                        <span class="robotics-video-link__text">Watch demo</span>
                       </a>
                     </div>
                   </div>
@@ -1678,8 +1745,9 @@
 
                     <div class="robotics-slide-overlay">
                       <p class="robotics-slide-title">Mecanum-wheel | Omni-directional control</p>
-                      <a class="btn btn-primary robotics-video-link" href="https://www.youtube.com/watch?v=HWUrwyTYjJM" data-project-category="robotics-prototypes-evolution" data-project-title="Mecanum Robotic Model | Omni-directional control" data-video-title="Mecanum-wheel | Omni-directional control" data-video-caption="PS2 joystick control - Ultrasonic distance sensor - Omni-directional motion" data-video-source-label="" data-video-source-url="" data-zoom-image="" rel="external nofollow noopener" target="_blank">
-                        <span class="robotics-video-link__text">See video demo</span>
+                      <a class="robotics-video-link" href="https://www.youtube.com/watch?v=HWUrwyTYjJM" data-project-category="robotics-prototypes-evolution" data-project-title="Mecanum Robotic Model | Omni-directional control" data-video-title="Mecanum-wheel | Omni-directional control" data-video-caption="PS2 joystick control - Ultrasonic distance sensor - Omni-directional motion" data-video-source-label="" data-video-source-url="" data-zoom-image="" rel="external nofollow noopener" target="_blank">
+                        <span class="robotics-video-link__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                        <span class="robotics-video-link__text">Watch demo</span>
                       </a>
                     </div>
                   </div>
@@ -1726,8 +1794,9 @@
 
                     <div class="robotics-slide-overlay">
                       <p class="robotics-slide-title">Theo Jansen's Robots | Strandbeest-style walker</p>
-                      <a class="btn btn-primary robotics-video-link" href="https://www.youtube.com/watch?v=CNYgq52IVqg" data-project-category="robotics-prototypes-evolution" data-project-title="Theo Jansen's Robot Model" data-video-title="Theo Jansen's Robots | Strandbeest-style walker" data-video-caption="Arduino Nano + 360 deg servos - Silent demo" data-video-source-label="" data-video-source-url="" data-zoom-image="" rel="external nofollow noopener" target="_blank">
-                        <span class="robotics-video-link__text">See video demo</span>
+                      <a class="robotics-video-link" href="https://www.youtube.com/watch?v=CNYgq52IVqg" data-project-category="robotics-prototypes-evolution" data-project-title="Theo Jansen's Robot Model" data-video-title="Theo Jansen's Robots | Strandbeest-style walker" data-video-caption="Arduino Nano + 360 deg servos - Silent demo" data-video-source-label="" data-video-source-url="" data-zoom-image="" rel="external nofollow noopener" target="_blank">
+                        <span class="robotics-video-link__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                        <span class="robotics-video-link__text">Watch demo</span>
                       </a>
                     </div>
                   </div>

@@ -1,1 +1,192 @@
-!function(){const e="research-image-modal",t="is-open",a="research-image-modal-open",r=".teaching-zoomable",n="Teaching figure",i="position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:2.2rem;height:2.2rem;border:1px solid var(--global-divider-color);border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;",o={overlay:null,items:[],index:0},l=e=>e?.currentSrc||e?.src||e?.getAttribute("src")||"",s=(e,t)=>t?(e%t+t)%t:0,c=()=>{const a=document.querySelector(`.${e}`);if(a)return o.overlay=a,a;const r=document.createElement("div");r.className=e,r.setAttribute("aria-hidden","true"),r.innerHTML=`\n      <div class="research-image-modal__dialog" role="dialog" aria-modal="true" aria-label="Teaching figure">\n        <button type="button" class="research-image-modal__close" aria-label="Close image">&times;</button>\n        <button\n          type="button"\n          class="research-image-modal__nav research-image-modal__nav--prev"\n          aria-label="Previous image"\n          style="${i}left:.55rem;"\n        >&#10094;</button>\n        <button\n          type="button"\n          class="research-image-modal__nav research-image-modal__nav--next"\n          aria-label="Next image"\n          style="${i}right:.55rem;"\n        >&#10095;</button>\n        <div class="research-image-modal__image-wrap">\n          <img class="research-image-modal__image" alt="" />\n        </div>\n        <div class="research-image-modal__title"></div>\n      </div>\n    `,document.body.appendChild(r);const n=r.querySelector(".research-image-modal__close"),l=r.querySelector(".research-image-modal__nav--prev"),s=r.querySelector(".research-image-modal__nav--next");return n.addEventListener("click",()=>d()),l.addEventListener("click",e=>{e.preventDefault(),e.stopPropagation(),h()}),s.addEventListener("click",e=>{e.preventDefault(),e.stopPropagation(),g()}),r.addEventListener("click",e=>{e.target===r&&d()}),document.addEventListener("keydown",e=>{if(o.overlay?.classList.contains(t)){if("Escape"!==e.key)return"ArrowLeft"===e.key?(e.preventDefault(),void h()):void("ArrowRight"===e.key&&(e.preventDefault(),g()));d()}}),o.overlay=r,r},d=()=>{const r=o.overlay||document.querySelector(`.${e}`);if(!r)return;const n=r.querySelector(".research-image-modal__image"),i=r.querySelector(".research-image-modal__title");n.src="",n.alt="",i.textContent="",r.classList.remove(t),r.setAttribute("aria-hidden","true"),document.body.classList.remove(a),o.items=[],o.index=0},m=()=>{const e=c();if(!o.items.length)return;o.index=s(o.index,o.items.length);const t=o.items[o.index],a=l(t.image);if(!a)return;const r=e.querySelector(".research-image-modal__image"),i=e.querySelector(".research-image-modal__title"),d=e.querySelector(".research-image-modal__nav--prev"),m=e.querySelector(".research-image-modal__nav--next"),u=t.title||t.image.alt||n;r.src=a,r.alt=t.image.alt||u,i.textContent=u;const g=o.items.length>1;d.style.display=g?"inline-flex":"none",m.style.display=g?"inline-flex":"none"},u=(e,r=0)=>{const n=e.filter(e=>e?.image&&l(e.image));if(!n.length)return;const i=c();o.items=n,o.index=s(r,n.length),m(),i.classList.add(t),i.setAttribute("aria-hidden","false"),document.body.classList.add(a)},g=()=>{o.items.length<2||(o.index=s(o.index+1,o.items.length),m())},h=()=>{o.items.length<2||(o.index=s(o.index-1,o.items.length),m())};document.addEventListener("DOMContentLoaded",()=>{const e=document.querySelectorAll(r);if(!e.length)return;const t=Array.from(e),a=e=>{const a=(e.dataset.zoomGroup||"").trim();return(a?t.filter(e=>(e.dataset.zoomGroup||"").trim()===a):[e]).map(e=>({image:e,title:e.dataset.zoomTitle||e.alt||n}))};e.forEach(e=>{e.addEventListener("click",t=>{if(t.defaultPrevented)return;if(0!==t.button)return;if(t.metaKey||t.ctrlKey||t.shiftKey||t.altKey)return;t.preventDefault();const r=a(e),n=r.findIndex(t=>t.image===e);u(r,n>=0?n:0)})})})}();
+(function () {
+  const MODAL_CLASS = "research-image-modal";
+  const OPEN_CLASS = "is-open";
+  const BODY_OPEN_CLASS = "research-image-modal-open";
+  const TARGET_SELECTOR = ".teaching-zoomable";
+  const FALLBACK_TITLE = "Teaching figure";
+  const NAV_BUTTON_BASE_STYLE =
+    "position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:2.2rem;height:2.2rem;border:1px solid var(--global-divider-color);border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;";
+
+  const state = {
+    overlay: null,
+    items: [],
+    index: 0
+  };
+
+  const getImageSrc = (image) => image?.currentSrc || image?.src || image?.getAttribute("src") || "";
+
+  const normalizeIndex = (index, total) => {
+    if (!total) return 0;
+    return ((index % total) + total) % total;
+  };
+
+  const createModal = () => {
+    const existing = document.querySelector(`.${MODAL_CLASS}`);
+    if (existing) {
+      state.overlay = existing;
+      return existing;
+    }
+
+    const overlay = document.createElement("div");
+    overlay.className = MODAL_CLASS;
+    overlay.setAttribute("aria-hidden", "true");
+
+    overlay.innerHTML = `
+      <div class="research-image-modal__dialog" role="dialog" aria-modal="true" aria-label="Teaching figure">
+        <button type="button" class="research-image-modal__close" aria-label="Close image">&times;</button>
+        <button
+          type="button"
+          class="research-image-modal__nav research-image-modal__nav--prev"
+          aria-label="Previous image"
+          style="${NAV_BUTTON_BASE_STYLE}left:.55rem;"
+        >&#10094;</button>
+        <button
+          type="button"
+          class="research-image-modal__nav research-image-modal__nav--next"
+          aria-label="Next image"
+          style="${NAV_BUTTON_BASE_STYLE}right:.55rem;"
+        >&#10095;</button>
+        <div class="research-image-modal__image-wrap">
+          <img class="research-image-modal__image" alt="" />
+        </div>
+        <div class="research-image-modal__title"></div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const closeButton = overlay.querySelector(".research-image-modal__close");
+    const prevButton = overlay.querySelector(".research-image-modal__nav--prev");
+    const nextButton = overlay.querySelector(".research-image-modal__nav--next");
+    closeButton.addEventListener("click", () => closeModal());
+    prevButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      showPrevious();
+    });
+    nextButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      showNext();
+    });
+
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) closeModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!state.overlay?.classList.contains(OPEN_CLASS)) return;
+      if (event.key === "Escape") {
+        closeModal();
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showPrevious();
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showNext();
+      }
+    });
+
+    state.overlay = overlay;
+    return overlay;
+  };
+
+  const closeModal = () => {
+    const overlay = state.overlay || document.querySelector(`.${MODAL_CLASS}`);
+    if (!overlay) return;
+
+    const modalImage = overlay.querySelector(".research-image-modal__image");
+    const modalTitle = overlay.querySelector(".research-image-modal__title");
+    modalImage.src = "";
+    modalImage.alt = "";
+    modalTitle.textContent = "";
+    overlay.classList.remove(OPEN_CLASS);
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove(BODY_OPEN_CLASS);
+    state.items = [];
+    state.index = 0;
+  };
+
+  const renderCurrentItem = () => {
+    const overlay = createModal();
+    if (!state.items.length) return;
+
+    state.index = normalizeIndex(state.index, state.items.length);
+    const current = state.items[state.index];
+    const imageSrc = getImageSrc(current.image);
+    if (!imageSrc) return;
+
+    const modalImage = overlay.querySelector(".research-image-modal__image");
+    const modalTitle = overlay.querySelector(".research-image-modal__title");
+    const prevButton = overlay.querySelector(".research-image-modal__nav--prev");
+    const nextButton = overlay.querySelector(".research-image-modal__nav--next");
+    const title = current.title || current.image.alt || FALLBACK_TITLE;
+
+    modalImage.src = imageSrc;
+    modalImage.alt = current.image.alt || title;
+    modalTitle.textContent = title;
+
+    const hasMultiple = state.items.length > 1;
+    prevButton.style.display = hasMultiple ? "inline-flex" : "none";
+    nextButton.style.display = hasMultiple ? "inline-flex" : "none";
+  };
+
+  const openModal = (items, startIndex = 0) => {
+    const validItems = items.filter((item) => item?.image && getImageSrc(item.image));
+    if (!validItems.length) return;
+
+    const overlay = createModal();
+    state.items = validItems;
+    state.index = normalizeIndex(startIndex, validItems.length);
+    renderCurrentItem();
+    overlay.classList.add(OPEN_CLASS);
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add(BODY_OPEN_CLASS);
+  };
+
+  const showNext = () => {
+    if (state.items.length < 2) return;
+    state.index = normalizeIndex(state.index + 1, state.items.length);
+    renderCurrentItem();
+  };
+
+  const showPrevious = () => {
+    if (state.items.length < 2) return;
+    state.index = normalizeIndex(state.index - 1, state.items.length);
+    renderCurrentItem();
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const targets = document.querySelectorAll(TARGET_SELECTOR);
+    if (!targets.length) return;
+
+    const targetsArray = Array.from(targets);
+    const buildGalleryItems = (target) => {
+      const group = (target.dataset.zoomGroup || "").trim();
+      const galleryTargets = group
+        ? targetsArray.filter((image) => (image.dataset.zoomGroup || "").trim() === group)
+        : [target];
+
+      return galleryTargets.map((image) => ({
+        image,
+        title: image.dataset.zoomTitle || image.alt || FALLBACK_TITLE
+      }));
+    };
+
+    targets.forEach((target) => {
+      target.addEventListener("click", (event) => {
+        if (event.defaultPrevented) return;
+        if (event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const items = buildGalleryItems(target);
+        const index = items.findIndex((item) => item.image === target);
+        openModal(items, index >= 0 ? index : 0);
+      });
+    });
+  });
+})();
