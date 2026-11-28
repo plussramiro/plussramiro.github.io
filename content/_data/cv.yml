@@ -285,6 +285,11 @@ cv:
         url: "https://sisne.org/en/previous-editions-of-lascon/#:~:text=LASCON%20IX"
 
     Certificates:
+      - name: "NeuroIA: Computational Neuroscience and Artificial Intelligence"
+        issuer: Buenos Aires Institute of Technology (ITBA)
+        location: CABA, Argentina
+        date: 2026-11
+
       - name: ROS 2 Workshop
         issuer: Argentine Robotics Conference (JAR)
         issuer_url: https://www.jar.net.ar/index.html
