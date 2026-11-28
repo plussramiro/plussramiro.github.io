@@ -32,9 +32,15 @@ $grey-900: #212529;
 $white-color: #ffffff !default;
 $black-color: #000000 !default;
 
+// Site palette (light theme): warm paper, dark blue ink, brick accent
+$paper-color: #fcfcfa;
+$ink-color: #1b2333;
+$ink-light-color: #5d6573;
+$brick-color: #8c2f1f;
+
 // Theme colors
 
-$code-bg-color-light: rgba($purple-color, 0.05);
+$code-bg-color-light: rgba($brick-color, 0.05);
 $code-bg-color-dark: #2c3237 !default;
 
 // Font awesome location
