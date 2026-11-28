@@ -293,3 +293,29 @@ ul.timeline li::before {
   border-left-color: var(--global-theme-color);
 }
 
+
+/* "Download PDF" link right after the CV title: small-caps text like the publication links */
+.cv-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-left: 1.5rem;
+  vertical-align: middle;
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--global-theme-color);
+
+  &:hover,
+  &:focus {
+    color: var(--global-theme-color);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  i {
+    color: inherit;
+    font-size: 0.9em;
+  }
+}
