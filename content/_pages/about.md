@@ -4,6 +4,7 @@ title: About
 permalink: /
 seo_title: "Ramiro Plüss | Physicist and PhD(c)"
 seo_description: "Computational Neuroscience, Connectomics, Complex Systems & Bio-inspired Robotics | ITBA"
+headline: "Structure, dynamics and behavior." # big title on the home page (the navbar shows the name)
 subtitle: "<em>Computational Neuroscience, Connectomics, Complex Systems & Bioinspired Robotics</em>"
 
 profile:
