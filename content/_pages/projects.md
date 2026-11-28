@@ -115,28 +115,59 @@ _styles: |
     max-width: 74%;
   }
 
+  /* Video link: play icon in a circle + small-caps label, no button box */
   .robotics-video-link {
     position: relative;
     z-index: 2;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    vertical-align: middle;
+    gap: 0.45rem;
+    flex-shrink: 0;
     white-space: nowrap;
-    min-height: 2rem;
-    min-width: 7.6rem;
-    font-size: 0.76rem;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
     line-height: 1;
-    padding: 0.35rem 0.75rem;
-    border-radius: 0.35rem;
     pointer-events: auto;
-    text-align: center;
-    transform: translateY(1px);
+    text-decoration: none;
   }
 
-  .robotics-video-link__text {
-    position: relative;
-    top: 5px;
+  .robotics-video-link span,
+  .robotics-video-link i {
+    color: #fff;
+  }
+
+  .robotics-video-link__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    font-size: 0.58rem;
+    padding-left: 2px; /* optical centering of the triangle */
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .robotics-video-link:hover,
+  .robotics-video-link:focus {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .robotics-video-link:hover .robotics-video-link__icon,
+  .robotics-video-link:focus .robotics-video-link__icon {
+    background-color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+
+  .robotics-video-link:hover .robotics-video-link__text,
+  .robotics-video-link:focus .robotics-video-link__text {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .robotics-group-card .carousel-control-prev,
@@ -144,8 +175,11 @@ _styles: |
     width: 11%;
   }
 
+  /* Slide dots at the top of the image, clear of the caption and play link */
   .robotics-group-card .carousel-indicators {
-    margin-bottom: 0.2rem;
+    top: 0.6rem;
+    bottom: auto;
+    margin-bottom: 0;
   }
 
   .robotics-group-card .carousel-indicators li {
@@ -287,11 +321,6 @@ _styles: |
   }
 
   @media (max-width: 767.98px) {
-    .robotics-video-link {
-      min-height: 2.2rem;
-      min-width: 8rem;
-      padding: 0.42rem 0.8rem;
-    }
 
     .research-image-modal__footer {
       gap: 0.42rem;
@@ -379,7 +408,7 @@ _styles: |
                     <div class="robotics-slide-overlay">
                       <p class="robotics-slide-title">{{ project.video_title | default: project.title }}</p>
                       <a
-                        class="btn btn-primary robotics-video-link"
+                        class="robotics-video-link"
                         href="{{ project_href }}"
                         data-project-category="{{ project.category | default: '' | slugify }}"
                         data-project-title="{{ project.title | escape }}"
@@ -389,7 +418,8 @@ _styles: |
                         data-video-source-url="{{ project.video_source_url | default: '' | escape }}"
                         data-zoom-image="{{ project.zoom_img | default: '' | escape }}"
                       >
-                        <span class="robotics-video-link__text">See video demo</span>
+                        <span class="robotics-video-link__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                        <span class="robotics-video-link__text">Watch demo</span>
                       </a>
                     </div>
                   </div>
