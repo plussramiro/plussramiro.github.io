@@ -4,6 +4,14 @@
 
 @use "variables" as v;
 
+// Site-wide typeface (loaded from Google Fonts in _config.yml, third_party_libraries.google_fonts).
+// Overrides MDB's Roboto 300.
+body {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-optical-sizing: auto;
+}
+
 p,
 h1,
 h2,
