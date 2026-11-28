@@ -46,8 +46,20 @@
       .abbr {
         margin-bottom: 0.5rem;
 
+        // Venue label and cover: 80% of the column, centered, same width
+        abbr,
+        .preview {
+          width: 80% !important;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .preview {
+          display: block;
+        }
+
         abbr {
-          display: inline-block;
+          display: flex;
+          justify-content: center;
           background-color: var(--global-theme-color);
           margin-bottom: 0.5rem;
           color: var(--global-card-bg-color) !important;
