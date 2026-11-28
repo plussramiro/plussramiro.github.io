@@ -57,17 +57,29 @@
           display: block;
         }
 
+        // Venue label: small-caps text with a hairline below, no colored box
+        // (overrides the inline venue color from _data/venues.yml)
         abbr {
           display: flex;
           justify-content: center;
-          background-color: var(--global-theme-color);
-          margin-bottom: 0.5rem;
-          color: var(--global-card-bg-color) !important;
+          background-color: transparent !important;
+          box-shadow: none;
+          border-radius: 0;
+          border-bottom: 1px solid var(--global-divider-color);
+          padding: 0 0 0.3rem;
+          margin-bottom: 0.6rem;
+          font-size: 0.95rem;
+          font-weight: 600;
+          font-variant-caps: all-small-caps;
+          letter-spacing: 0.1em;
+          color: var(--global-text-color-light) !important;
 
-          a {
-            color: white;
+          a,
+          div {
+            color: var(--global-text-color-light);
 
             &:hover {
+              color: var(--global-theme-color);
               text-decoration: none;
             }
           }
