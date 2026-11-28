@@ -174,47 +174,21 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
-  - bin/
-  - blog/
-  - books/
-  - CONTRIBUTING.md
-  - cv/
-  - CUSTOMIZE.md
-  - Dockerfile
+  # build output and local tooling
   - docs/
-  - docker-compose.yml
-  - docker-compose-slim.yml
-  - FAQ.md
-  - feed.xml
+  - vendor/
+  - .venv/
+  - bin/
   - Gemfile
   - Gemfile.lock
-  - index.html
-  - INSTALL.md
-  - LICENSE
-  - lighthouse_results/
-  - media/
-  - news/
-  - affiliations/
   - package.json
   - package-lock.json
-  - people/
-  - projects/
-  - public/
-  - publications/
-  - research-group/
-  - research-experience/
-  - _pages/about_einstein.md
-  - _pages/dropdown/index.html
-  - purgecss.config.js
+  - requirements.txt
+  # repo documentation (not part of the website)
   - README.md
-  - readme_preview/
-  - repositories/
-  - talks/
-  - robots.txt
-  - sitemap.xml
-  - teaching/
-  - 404.html
-  - vendor
+  - AGENTS.md
+  - CLAUDE.md
+  - LICENSE
 keep_files:
   - CNAME
   - .nojekyll

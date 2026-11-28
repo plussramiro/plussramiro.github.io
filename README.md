@@ -22,22 +22,11 @@ Personal academic website built with [Jekyll](https://jekyllrb.com/) on top of t
 - Affiliations
 
 ## Local Development
+Windows + Git Bash, no Docker. See `AGENTS.md` for first-time setup.
 
-### Recommended (Docker)
 ```bash
-docker compose pull && docker compose up
-```
-
-Site URL: <http://localhost:8080>
-
-### Rebuild after dependency or Dockerfile changes
-```bash
-docker compose up --build
-```
-
-### Stop local environment
-```bash
-docker compose down
+bin/serve.sh            # preview at http://localhost:4000
+bin/compare-build.sh    # check the build output against the deployed site (docs/)
 ```
 
 ## Repository Map
@@ -58,5 +47,5 @@ docker compose down
 - GitHub Pages serves the published site from the `docs/` directory in `main`.
 
 ## Notes
-- `CONTRIBUTING.md` and `LICENSE` are kept as upstream references.
+- `LICENSE` is al-folio's MIT license, kept as required by the theme.
 - This repository is maintained as a personal website codebase, not as a theme fork.
