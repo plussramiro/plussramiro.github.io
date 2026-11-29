@@ -14,8 +14,8 @@ profile:
   image_circular: false # use rectangular image (not cropped to circle)
   more_info: >
     <p><i class="fa-solid fa-atom fa-sm"></i> Physicist (UNR)</p>
-    <p><i class="fa-solid fa-graduation-cap fa-sm"></i> PhD(c) (ITBA)</p>
-    <p><i class="fa-solid fa-location-dot fa-sm"></i> CABA, Argentina</p>
+    <p><i class="fa-solid fa-graduation-cap fa-sm"></i> PhD Candidate (ITBA)</p>
+    <p><i class="fa-solid fa-location-dot fa-sm"></i> Buenos Aires, Argentina</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -31,10 +31,12 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I hold a degree in Physics from the National University of Rosario (UNR, FCEIA) and am currently a PhD candidate in Engineering at the Buenos Aires Institute of Technology (ITBA). My research focuses on the bidirectional relationship between structure, neural dynamics, and behavior, examining how anatomical organization shapes neural activity and motor control, and how neural activity and behavior, in turn, shape structure. I combine computational neuroscience, neural network models, and bioinspired robotic systems to study proprioception and embodied motor control.
+I'm a physicist and PhD candidate in Engineering at the Buenos Aires Institute of Technology (ITBA), where I work in the Bioinspired Robotics Laboratory under the supervision of [Dr. Pablo Gleiser](https://scholar.google.com/citations?user=WlU_A_UAAAAJ&hl=en). I study how neural circuits generate movement, combining connectomics, neural dynamics, and bioinspired robotics, and I build robotic platforms to test these principles in embodied systems.
 
-In previous work, I studied how changes in connection density in adaptive networks affect collective dynamics and network organization, including integration and segregation. I have also applied dynamical network models to human connectome data from control subjects and patients with schizophrenia to improve the modeling of functional connectivity.
+I collaborate with [Dr. Jimena Berni](https://scholar.google.com/citations?user=FXZS8uUAAAAJ&hl=en)'s lab at the University of Sussex on the analysis of motor circuits in larval and adult _Drosophila_. In September 2026 I carried out a research visit to her lab, funded by a competitive Travelling Fellowship from The Company of Biologists.
 
-Currently, I study bioinspired robotics and computational neuroscience, focusing on how neural structure and dynamics shape embodied behavior. Following my research visit to Dr. Jimena Berni’s lab at the University of Sussex in September 2026, I continue to collaborate remotely with the group on the analysis of motor circuits in larval and adult _Drosophila_.
+With [Dr. Patricio Orio](https://scholar.google.com/citations?user=S5t5YowAAAAJ&hl=en) (University of Valparaíso) and [Eng. Hernán Villota](https://scholar.google.com/citations?user=7szEf5IAAAAJ&hl=es) (University Institution of Envigado), I develop whole-brain models based on the human connectome to improve the modeling of functional connectivity in control subjects and patients with schizophrenia, work published in _Computational Neuroscience_ (CCIS, Springer). With Dr. Gleiser, I also study complex and adaptive networks, examining how connection density shapes collective dynamics and network organization, published in _Nonlinear Science_.
+
+I hold a degree in Physics from the National University of Rosario (UNR, FCEIA).
 
 <script defer src="{{ '/assets/js/research-image-modal.js' | relative_url | bust_file_cache }}"></script>
