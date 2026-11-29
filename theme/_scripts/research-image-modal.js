@@ -62,11 +62,12 @@ permalink: /assets/js/research-image-modal.js
           <div class="research-image-modal__title"></div>
           <div class="research-image-modal__actions" hidden>
             <a
-              class="btn btn-primary research-image-modal__video-link teaching-video-link"
+              class="research-image-modal__video-link teaching-video-link"
               href="#"
               rel="noopener noreferrer"
             >
-              See video demo
+              <span class="research-image-modal__video-icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+              <span class="research-image-modal__video-text">Watch demo</span>
             </a>
           </div>
         </div>

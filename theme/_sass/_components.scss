@@ -432,20 +432,22 @@ body.research-image-modal-open {
   object-fit: contain;
 }
 
+// Caption (and video link) centered under the image in every image viewer
 .research-image-modal__footer {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
   padding: 0 0.9rem 0.8rem;
 }
 
 .research-image-modal__title {
-  flex: 1 1 16rem;
+  width: 100%;
   min-width: 0;
   margin: 0;
-  text-align: left;
+  padding: 0 0.9rem;
+  text-align: center;
   font-size: 0.86rem;
   color: var(--global-text-color-light);
 }
@@ -461,12 +463,56 @@ body.research-image-modal-open {
   display: none;
 }
 
+// "Watch demo" in the image viewer: circled play icon + small-caps label,
+// like the robotics cards (accent color here, on the light dialog)
 .research-image-modal__video-link {
-  min-width: 10.8rem;
-  font-size: 0.8rem;
-  line-height: 1.1;
-  padding: 0.42rem 0.85rem;
-  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--global-theme-color);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-decoration: none;
+
+  span,
+  i {
+    color: var(--global-theme-color);
+  }
+
+  &:hover,
+  &:focus {
+    color: var(--global-theme-color);
+    text-decoration: none;
+
+    .research-image-modal__video-icon {
+      background-color: var(--global-theme-color);
+
+      i {
+        color: var(--global-bg-color);
+      }
+    }
+
+    .research-image-modal__video-text {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}
+
+.research-image-modal__video-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1.5px solid var(--global-theme-color);
+  border-radius: 50%;
+  font-size: 0.58rem;
+  padding-left: 2px;
+  transition: background-color 150ms ease;
 }
 
 .research-image-modal__dialog.has-video-action .research-image-modal__image-wrap {

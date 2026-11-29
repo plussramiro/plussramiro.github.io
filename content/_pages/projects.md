@@ -216,14 +216,6 @@ _styles: |
     padding: 0;
   }
 
-  .research-image-modal__video-link {
-    min-width: 10.8rem;
-    font-size: 0.8rem;
-    line-height: 1.1;
-    padding: 0.42rem 0.85rem;
-    text-align: center;
-  }
-
   .research-image-modal__dialog.has-video-action .research-image-modal__image-wrap {
     max-height: calc(92vh - 7.8rem);
   }
