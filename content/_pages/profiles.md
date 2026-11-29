@@ -105,10 +105,10 @@ _styles: |
         <img
           src="{{ '/assets/img/research-group/br_lab/ramiro-gleiser.jpg' | relative_url }}"
           class="d-block w-100 teaching-zoomable"
-          alt="Ramiro Plüss with Pablo Martín Gleiser and the lab's robots at ITBA"
+          alt="Ramiro Plüss with Pablo Gleiser and the lab's robots at ITBA"
           loading="eager"
           data-zoom-group="current-research-group"
-          data-zoom-title="With Pablo Martín Gleiser and the lab's robots at ITBA."
+          data-zoom-title="With Pablo Gleiser and the lab's robots at ITBA."
         >
       </div>
       <div class="carousel-item">
