@@ -758,10 +758,11 @@
           
             <!-- Toogle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" type="button" title="Change theme">
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              <button id="light-toggle" type="button" title="Switch between light and dark mode" aria-label="Switch between light and dark mode">
+                <span class="theme-switch" aria-hidden="true">
+                  <span class="theme-switch__opt theme-switch__opt--light"><i class="fa-solid fa-sun"></i></span>
+                  <span class="theme-switch__opt theme-switch__opt--dark"><i class="fa-solid fa-moon"></i></span>
+                </span>
               </button>
             </li>
           
@@ -807,8 +808,9 @@
     <h1 class="post-title">
       CV
       
-        <a href="/assets/pdf/Pluss_Ramiro_CV.pdf" target="_blank" rel="noopener noreferrer" class="float-right">
-          <i class="fa-solid fa-file-pdf"></i>
+        <a href="/assets/pdf/Pluss_Ramiro_CV.pdf" target="_blank" rel="noopener noreferrer" class="cv-pdf-link">
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+          Download PDF
         </a>
       
     </h1>
@@ -3168,6 +3170,63 @@
                 
 
 <ul class="card-text font-weight-light list-group list-group-flush">
+  
+    <li class="list-group-item">
+      
+      
+      
+      
+      
+      
+
+      
+      
+      
+
+      <div class="row">
+        
+          <div class="col-xs-2 col-sm-2 col-md-2 text-center date-column">
+            <table class="table-cv">
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="badge font-weight-bold danger-color-dark align-middle" style="min-width: 75px">Nov 2026</span>
+                  </td>
+                </tr>
+                
+                  <tr>
+                    <td>
+                      <p class="location">
+                        <i class="fa-solid fa-location-dot iconlocation"></i>
+                        CABA, Argentina
+                      </p>
+                    </td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        
+        <div class="col-xs-10 col-sm-10 col-md-10 mt-2 mt-md-0">
+          <h6 class="title font-weight-bold ml-1 ml-md-4">
+            
+            
+              NeuroIA: Computational Neuroscience and Artificial Intelligence
+            
+          </h6>
+
+          
+            <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">
+              
+                Buenos Aires Institute of Technology (ITBA)
+              
+            </h6>
+          
+
+          
+        </div>
+      </div>
+    </li>
   
     <li class="list-group-item">
       

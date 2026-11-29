@@ -157,7 +157,7 @@ ninja.data = [{
         title: 'CV',
         section: 'Socials',
         handler: () => {
-          window.open("/assets/pdf/Pluss_Ramiro_CV.pdf", "_blank");
+          window.open("/%7B%22value%22=%3E%22/assets/pdf/Pluss_Ramiro_CV.pdf%22,%20%22logo%22=%3E%22icon-cv-download%22%7D", "_blank");
         },
       },{
         id: 'social-email',

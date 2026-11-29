@@ -762,10 +762,11 @@
           
             <!-- Toogle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" type="button" title="Change theme">
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              <button id="light-toggle" type="button" title="Switch between light and dark mode" aria-label="Switch between light and dark mode">
+                <span class="theme-switch" aria-hidden="true">
+                  <span class="theme-switch__opt theme-switch__opt--light"><i class="fa-solid fa-sun"></i></span>
+                  <span class="theme-switch__opt theme-switch__opt--dark"><i class="fa-solid fa-moon"></i></span>
+                </span>
               </button>
             </li>
           
