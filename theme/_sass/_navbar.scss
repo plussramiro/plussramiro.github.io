@@ -179,44 +179,37 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  // Whole-pixel sizes: fractional rem values made the glyphs render 1-2px high
-  width: 26px;
-  height: 26px;
+  width: 1.6rem;
+  height: 1.6rem;
   border-radius: 50%;
-  font-size: 13px;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
   transition: background-color 150ms ease, color 150ms ease;
+}
 
-  i {
-    display: block;
-    line-height: 1;
-    color: var(--global-text-color-light);
-  }
+// Inline SVG (theme_switch_icon.liquid) stays centered at any zoom, unlike font glyphs
+.theme-switch__icon {
+  display: block;
+  width: auto;
+  height: 1em;
+  fill: currentColor;
 }
 
 // Active option: light unless the dark theme is on
 .theme-switch__opt--light {
   background-color: var(--global-theme-color);
-
-  i {
-    color: var(--global-bg-color);
-  }
+  color: var(--global-bg-color);
 }
 
 html[data-theme="dark"] {
   .theme-switch__opt--light {
     background-color: transparent;
-
-    i {
-      color: var(--global-text-color-light);
-    }
+    color: var(--global-text-color-light);
   }
 
   .theme-switch__opt--dark {
     background-color: var(--global-theme-color);
-
-    i {
-      color: var(--global-bg-color);
-    }
+    color: var(--global-bg-color);
   }
 }
 
