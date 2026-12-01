@@ -179,13 +179,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.6rem;
-  height: 1.6rem;
+  // Whole-pixel sizes: fractional rem values made the glyphs render 1-2px high
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  font-size: 0.8rem;
+  font-size: 13px;
   transition: background-color 150ms ease, color 150ms ease;
 
   i {
+    display: block;
+    line-height: 1;
     color: var(--global-text-color-light);
   }
 }
