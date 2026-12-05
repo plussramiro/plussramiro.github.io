@@ -33,4 +33,4 @@ For a new preprint, copy this structure into `papers.bib` with a unique citation
 
 Scholar profile links come from `content/_data/coauthors.yml`. First-name variants must match the BibTeX author names, including middle names.
 
-Scholar badge counts come from `content/_data/citations.yml`; they are stored values, not live requests to Scholar. On September 29, 2026, the Hemispheric-Specific Coupling count was updated to 2 using the author's supplied Scholar screenshot. Other counts were left unchanged.
+Scholar badge counts come from `content/_data/citations.yml`; they are stored values, not live requests to Scholar. Keys are `<scholar_userid>:<google_scholar_id>` from the current profile (`vetLrfkAAAAJ`, since December 2026). The badge link uses `google_scholar_url` (a "cited by" list, which does not depend on the profile) when present.

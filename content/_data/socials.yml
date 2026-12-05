@@ -7,7 +7,7 @@ cv_pdf: # CV PDF; custom "CV + download" icon (.icon-cv-download), tooltip set i
 email: rpluss@itba.edu.ar # your email address
 linkedin_username: ramiropluss
 github_username: plussramiro
-scholar_userid: l1XV7YYAAAAJ # your Google Scholar ID
+scholar_userid: vetLrfkAAAAJ # Google Scholar profile (personal account, verified with ITBA email; old l1XV7YYAAAAJ is private)
 orcid_id: 0009-0000-6502-0668
 research_gate_profile: Ramiro-Pluess
 # wechat_qr: # filename of your wechat qr-code saved as an image (e.g., wechat-qr.png if saved to assets/img/wechat-qr.png)

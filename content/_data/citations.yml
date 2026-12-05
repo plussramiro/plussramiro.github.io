@@ -1,12 +1,12 @@
 metadata:
-  last_updated: '2026-02-06'
+  last_updated: '2026-12-05'
 papers:
-  l1XV7YYAAAAJ:hemispheric_wc_2026:
-    # Updated from the author's Google Scholar screenshot on 2026-09-29.
+  # Keys are <scholar_userid>:<article id> from the Scholar profile vetLrfkAAAAJ.
+  vetLrfkAAAAJ:9yKSN-GCB0IC:
     citations: 2
     title: Hemispheric-Specific Coupling Improves Modeling of Functional Connectivity Using Wilson-Cowan Dynamics
     year: '2026'
-  l1XV7YYAAAAJ:u5HHmVD_uO8C:
+  vetLrfkAAAAJ:u-x6o8ySG0sC:
     citations: 1
     title: The Role of Connection Density in Adaptive Networks with Chaotic Units
     year: '2025'
