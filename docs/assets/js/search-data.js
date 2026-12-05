@@ -185,7 +185,7 @@ ninja.data = [{
         title: 'Google Scholar',
         section: 'Socials',
         handler: () => {
-          window.open("https://scholar.google.com/citations?user=l1XV7YYAAAAJ", "_blank");
+          window.open("https://scholar.google.com/citations?user=vetLrfkAAAAJ", "_blank");
         },
       },{
         id: 'social-orcid',
