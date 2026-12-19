@@ -201,7 +201,7 @@ cv:
 
       - position: Phase Transition in an Adaptive Network with Chaotic Units
         name: Meeting of the Argentine Physics Association 108 (RAFA 108)
-        location: Bahia Blanca, Arg.
+        location: Bahía Blanca, Argentina
         start_date: 2023-09
         end_date: 2023-09
         summary: Ramiro Plüss, Pablo Martín Gleiser.
@@ -272,21 +272,21 @@ cv:
 
       - title: Latin American Summer School of Computational Neuroscience
         awarder: Universidad de Valparaíso
-        location: Chile
+        location: Valparaíso, Chile
         date: 2025-01
         summary: Selected participant; awarded travel and accommodation support.
         url: "https://2025.laconeu.cl/"
 
       - title: IRCN/Chen Institute Joint Course on Neuro-inspired Computation
         awarder: University of Tokyo
-        location: Japan
+        location: Tokyo, Japan
         date: 2024-07
         summary: Selected participant; awarded travel and accommodation support.
         url: "https://ircn.jp/en/events/07_ircncourse2024"
 
       - title: Latin American School of Computational Neuroscience
         awarder: University of São Paulo
-        location: Brazil
+        location: São Paulo, Brazil
         date: 2024-01
         summary: Selected participant; awarded accommodation support.
         url: "https://sisne.org/en/previous-editions-of-lascon/#:~:text=LASCON%20IX"
@@ -337,7 +337,7 @@ cv:
 
       - name: Latin American Summer School of Computational Neuroscience (LACONEU VII)
         issuer: University of Valparaiso (UV)
-        location: Valparaiso, Chile
+        location: Valparaíso, Chile
         date: 2025-01
         url: "https://2025.laconeu.cl/"
 
@@ -430,6 +430,7 @@ cv:
         start_date: 2026-06
         end_date: 2026-06
         url: "https://www.itba.edu.ar/itba-future-day-2026/"
+        location: CABA, Argentina
 
       - company: MiniLabs ITBA
         position: Bio-inspired robotics demos for prospective high-school students
