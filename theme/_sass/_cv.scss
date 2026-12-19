@@ -46,7 +46,10 @@ a.btncv:hover {
 
 p.location {
   font-size: 0.7rem;
-  white-space: nowrap;
+  /* Long places ("ITBA / University of Sussex") wrap inside the narrow date
+     column instead of spilling under the title on phones and tablets. */
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 i.iconlocation {
