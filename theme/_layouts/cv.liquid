@@ -124,7 +124,7 @@ layout: default
         {% endif %}
 
         {% comment %} Render sections in an explicit order to match sidebar navigation {% endcomment %}
-        {% assign ordered_sections = 'Education|Publications|Projects|Research Visits|Invited Talks|Poster Presentations|Awards|Competitive Grants, Fellowships & Travel Awards|Certificates|Experience|Skills|Volunteer|Industry Experience'
+        {% assign ordered_sections = 'Education|Publications|Projects|Research Visits|Invited Talks|Poster Presentations|Peer Review|Awards|Competitive Grants, Fellowships & Travel Awards|Certificates|Experience|Skills|Volunteer|Industry Experience'
           | split: '|'
         %}
         {% for section_title in ordered_sections %}
@@ -195,6 +195,7 @@ layout: default
                 or section_title == 'Industry Experience'
                 or section_title == 'Invited Talks'
                 or section_title == 'Poster Presentations'
+                or section_title == 'Peer Review'
                 or section_title == 'Research Visits'
               %}
                 {% assign entries = section_entries %}
