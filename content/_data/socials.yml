@@ -1,9 +1,9 @@
 # this file contains the social media links and usernames of the author
 # the socials will be displayed in the order they are defined here
 # for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
-cv_pdf: # CV PDF; custom "CV + download" icon (.icon-cv-download), tooltip set in about.liquid
+cv_pdf: # CV PDF; Academicons "cv-square" icon, tooltip set in about.liquid
   value: /assets/pdf/Pluss_Ramiro_CV.pdf
-  logo: icon-cv-download
+  logo: ai ai-cv-square
 email: rpluss@itba.edu.ar # your email address
 linkedin_username: ramiropluss
 github_username: plussramiro
