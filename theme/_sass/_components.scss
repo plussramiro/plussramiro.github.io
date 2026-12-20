@@ -286,6 +286,28 @@ ul.task-list input[type="checkbox"] {
   transition: background-color 0.2s ease-in-out;
 }
 
+// Institutional profiles (ITBA, CONICET): the official logos drawn as a mask, so
+// they take the text color like the font icons beside them (files in assets/img/icons)
+.icon-inst {
+  display: inline-block;
+  height: 0.6em;
+  vertical-align: 0.07em; // centers it on the font icons beside it
+  background-color: var(--global-text-color);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.icon-itba {
+  width: calc(0.6em * 2.952); // aspect ratio of itba.png
+  -webkit-mask: url("../img/icons/itba.png") center / contain no-repeat;
+  mask: url("../img/icons/itba.png") center / contain no-repeat;
+}
+
+.icon-conicet {
+  width: calc(0.6em * 3.013); // aspect ratio of conicet.svg
+  -webkit-mask: url("../img/icons/conicet.svg") center / contain no-repeat;
+  mask: url("../img/icons/conicet.svg") center / contain no-repeat;
+}
+
 .social {
   text-align: center;
 
@@ -325,12 +347,23 @@ ul.task-list input[type="checkbox"] {
         .icon-cv-download {
           background-color: var(--global-theme-color);
         }
+
+        .icon-inst {
+          background-color: var(--global-theme-color);
+        }
       }
     }
   }
 
   .contact-note {
     font-size: 0.8rem;
+  }
+}
+
+// Phones: slightly smaller icons so the row (now with ITBA and CONICET) fits in two lines
+@media (max-width: 575.98px) {
+  .social .contact-icons {
+    font-size: 3rem;
   }
 }
 

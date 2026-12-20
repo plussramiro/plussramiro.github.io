@@ -10,5 +10,13 @@ github_username: plussramiro
 scholar_userid: vetLrfkAAAAJ # Google Scholar profile (personal account, verified with ITBA email; old l1XV7YYAAAAJ is private)
 orcid_id: 0009-0000-6502-0668
 research_gate_profile: Ramiro-Pluess
+itba_thesis: # ITBA list of ongoing theses; the #:~:text= part scrolls to and highlights his entry
+  logo: icon-inst icon-itba
+  title: "ITBA: PhD thesis in progress"
+  url: "https://investigacion.itba.edu.ar/tesis-en-curso/#:~:text=Modelos%20computacionales%20y%20rob%C3%B3ticos%20para%20la%20propiocepci%C3%B3n"
+conicet_profile: # CONICET researcher page (BICyT)
+  logo: icon-inst icon-conicet
+  title: "CONICET: researcher profile"
+  url: https://bicyt.conicet.gov.ar/fichas/p/ramiro-pluss
 # wechat_qr: # filename of your wechat qr-code saved as an image (e.g., wechat-qr.png if saved to assets/img/wechat-qr.png)
 # whatsapp_number: # your WhatsApp number (full phone number in international format. Omit any zeroes, brackets, or dashes when adding the phone number in international format.)
