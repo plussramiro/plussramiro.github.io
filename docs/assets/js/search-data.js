@@ -157,7 +157,7 @@ ninja.data = [{
         title: 'CV',
         section: 'Socials',
         handler: () => {
-          window.open("/%7B%22value%22=%3E%22/assets/pdf/Pluss_Ramiro_CV.pdf%22,%20%22logo%22=%3E%22icon-cv-download%22%7D", "_blank");
+          window.open("/%7B%22value%22=%3E%22/assets/pdf/Pluss_Ramiro_CV.pdf%22,%20%22logo%22=%3E%22ai%20ai-cv-square%22%7D", "_blank");
         },
       },{
         id: 'social-email',
@@ -167,11 +167,11 @@ ninja.data = [{
           window.open("mailto:%72%70%6C%75%73%73@%69%74%62%61.%65%64%75.%61%72", "_blank");
         },
       },{
-        id: 'social-linkedin',
-        title: 'LinkedIn',
+        id: 'social-scholar',
+        title: 'Google Scholar',
         section: 'Socials',
         handler: () => {
-          window.open("https://www.linkedin.com/in/ramiropluss", "_blank");
+          window.open("https://scholar.google.com/citations?user=vetLrfkAAAAJ", "_blank");
         },
       },{
         id: 'social-github',
@@ -181,11 +181,11 @@ ninja.data = [{
           window.open("https://github.com/plussramiro", "_blank");
         },
       },{
-        id: 'social-scholar',
-        title: 'Google Scholar',
+        id: 'social-linkedin',
+        title: 'LinkedIn',
         section: 'Socials',
         handler: () => {
-          window.open("https://scholar.google.com/citations?user=vetLrfkAAAAJ", "_blank");
+          window.open("https://www.linkedin.com/in/ramiropluss", "_blank");
         },
       },{
         id: 'social-orcid',
@@ -200,6 +200,20 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("https://www.researchgate.net/profile/Ramiro-Pluess/", "_blank");
+        },
+      },{
+        id: 'social-itba_thesis',
+        title: 'Itba_thesis',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://investigacion.itba.edu.ar/tesis-en-curso/#:~:text=Modelos%20computacionales%20y%20rob%C3%B3ticos%20para%20la%20propiocepci%C3%B3n", "_blank");
+        },
+      },{
+        id: 'social-conicet_profile',
+        title: 'Conicet_profile',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://bicyt.conicet.gov.ar/fichas/p/ramiro-pluss", "_blank");
         },
       },{
       id: 'light-theme',
