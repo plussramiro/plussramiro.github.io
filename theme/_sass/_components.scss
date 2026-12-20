@@ -350,6 +350,14 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// The icon row breaks before ORCID on phones and tablets (two even lines);
+// on wide screens it is a single line
+@media (min-width: 992px) {
+  .social .contact-break {
+    display: none;
+  }
+}
+
 .wechat-modal {
   display: none;
   position: fixed;

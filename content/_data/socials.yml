@@ -5,9 +5,10 @@ cv_pdf: # CV PDF; Academicons "cv-square" icon, tooltip set in about.liquid
   value: /assets/pdf/Pluss_Ramiro_CV.pdf
   logo: ai ai-cv-square
 email: rpluss@itba.edu.ar # your email address
-linkedin_username: ramiropluss
-github_username: plussramiro
 scholar_userid: vetLrfkAAAAJ # Google Scholar profile (personal account, verified with ITBA email; old l1XV7YYAAAAJ is private)
+github_username: plussramiro
+linkedin_username: ramiropluss
+# On phones and tablets the row breaks here (before ORCID); see about.liquid
 orcid_id: 0009-0000-6502-0668
 research_gate_profile: Ramiro-Pluess
 itba_thesis: # ITBA list of ongoing theses; the #:~:text= part scrolls to and highlights his entry

@@ -80,7 +80,14 @@ layout: default
     {% if page.social %}
       <div class="social">
         {% capture social_links_html %}{% social_links %}{% endcapture %}
-        <div class="contact-icons">{{ social_links_html | replace: "title='Cv pdf'", "title='Download CV (PDF)'" }}</div>
+        {% comment %} Line break before ORCID: shown only on narrow screens (see .contact-break) {% endcomment %}
+        <div class="contact-icons">
+          {{-
+            social_links_html
+            | replace: "title='Cv pdf'", "title='Download CV (PDF)'"
+            | replace: "<a href='https://orcid.org", "<br class='contact-break'><a href='https://orcid.org"
+          -}}
+        </div>
 
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>
