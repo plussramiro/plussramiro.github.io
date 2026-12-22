@@ -6,48 +6,7 @@ description: Teaching activities and course support in bioinspired robotics. The
 seo_description: Teaching activities and course support in bioinspired robotics. The course is led by Dr. Pablo Martin Gleiser.
 nav: false
 nav_order: 9
-_styles: |
-  .post .post-header .post-description {
-    margin-bottom: 1.45rem;
-  }
-
-  .post .post-header .post-description a {
-    color: var(--global-theme-color) !important;
-    text-decoration: underline;
-    font-weight: 600;
-  }
-
-  .post .post-header .post-description a:hover,
-  .post .post-header .post-description a:focus {
-    color: var(--global-theme-color) !important;
-    opacity: 0.9;
-  }
-
-  .teaching-date-wrap {
-    margin: 0 0 0.45rem 0;
-  }
-
-  .teaching-date-badge {
-    display: inline-block;
-    color: var(--global-text-color-light);
-    font-size: 1rem;
-    font-weight: 600;
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.1em;
-    line-height: 1.2;
-    padding: 0 0 0.2rem;
-    border-bottom: 1px solid var(--global-divider-color);
-  }
-
-  @media (max-width: 767.98px) {
-    .teaching-date-wrap {
-      margin-bottom: 0.35rem;
-    }
-
-    .teaching-date-badge {
-      font-size: 0.95rem;
-    }
-  }
+styles_include: teaching_page/styles.css # page CSS, shared with teaching.es.md
 ---
 
 <div class="profile float-right">
