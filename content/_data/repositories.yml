@@ -8,3 +8,12 @@ github_repos:
   - plussramiro/male-cns-napari-viewer
   - plussramiro/trexdata_to_movement
   - plussramiro/Wilson-Cowan-Hemispheric-Coupling
+
+# Dates shown next to each repository on the Repositories page, keyed by the repository's
+# name (start, and end when the work is finished). Descriptions are in each page's front
+# matter: content/_pages/repositories.md (English) and repositories.es.md (Spanish).
+repo_dates:
+  The-Role-of-Connection-Density-in-an-Adaptive-Network-with-Chaotic-Units: { start: 2025-08, end: 2026-09 }
+  male-cns-napari-viewer: { start: 2026-08 }
+  trexdata_to_movement: { start: 2026-08 }
+  Wilson-Cowan-Hemispheric-Coupling: { start: 2025-08, end: 2025-11 }

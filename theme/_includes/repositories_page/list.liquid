@@ -1,0 +1,140 @@
+{%- comment -%}
+  Repositories page, shared by repositories.md and repositories.es.md.
+  - Text (headings, descriptions of each repository): the page's front matter.
+  - Repositories and their dates: content/_data/repositories.yml (github_repos, repo_dates);
+    dates show as on the CV ("Aug 2025 - Nov 2025", month names in the page's language).
+{%- endcomment -%}
+<style>
+  .repositories-cv .repositories-cv__octocat-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 10px;
+    background: var(--global-card-bg-color);
+    transition: transform 0.14s ease;
+  }
+
+  .repositories-cv .repositories-cv__octocat-link:hover {
+    transform: scale(1.04);
+  }
+
+  .repositories-cv .repositories-cv__octocat-link:active {
+    transform: scale(1.08);
+  }
+
+  .repositories-cv .repositories-cv__octocat {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+    display: block;
+  }
+
+  @media (max-width: 767.98px) {
+    .repositories-cv .repositories-cv__octocat-link {
+      width: 74px;
+      height: 74px;
+    }
+
+    .repositories-cv .repositories-cv__octocat {
+      width: 50px;
+      height: 50px;
+    }
+  }
+</style>
+
+{% if site.data.repositories.github_users %}
+
+  <div class="cv repositories-cv">
+    <div class="card mt-3 p-3">
+      <h5 class="card-title mb-2">{{ page.profile_heading }}</h5>
+      <ul class="card-text font-weight-light list-group list-group-flush">
+        {% for user in site.data.repositories.github_users %}
+          <li class="list-group-item">
+            <div class="row align-items-center">
+              <div class="col-xs-2 col-sm-2 col-md-2 text-center date-column">
+                <a
+                  class="repositories-cv__octocat-link"
+                  href="https://github.com/{{ user }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="{{ page.profile_link_label }} {{ user }}"
+                >
+                  <img
+                    class="repositories-cv__octocat"
+                    src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
+                    alt="{{ page.octocat_alt }}"
+                    loading="lazy"
+                  >
+                </a>
+              </div>
+              <div class="col-xs-10 col-sm-10 col-md-10 mt-2 mt-md-0">
+                <h6 class="title font-weight-bold ml-1 ml-md-4">
+                  <a href="https://github.com/{{ user }}" target="_blank" rel="noopener noreferrer">@{{ user }}</a>
+                </h6>
+                <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ page.profile_text }}</h6>
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endif %}
+
+{% if site.data.repositories.github_repos %}
+
+  <div class="cv repositories-cv">
+    <div class="card mt-3 p-3">
+      <h5 class="card-title mb-2">{{ page.repos_heading }}</h5>
+      <ul class="card-text font-weight-light list-group list-group-flush">
+        {% for repo in site.data.repositories.github_repos %}
+          {% assign repo_name = repo | split: '/' | last %}
+          {% assign repo_date = '' %}
+          {% assign repo_dates = site.data.repositories.repo_dates[repo_name] %}
+          {% if repo_dates %}
+            {% capture start_label %}{% include cv/date_label.liquid value=repo_dates.start %}{% endcapture %}
+            {% capture end_label %}{% include cv/date_label.liquid value=repo_dates.end %}{% endcapture %}
+            {% assign start_label = start_label | strip %}
+            {% assign end_label = end_label | strip %}
+            {% if end_label != '' %}
+              {% assign repo_date = start_label | append: ' - ' | append: end_label %}
+            {% else %}
+              {% assign repo_date = start_label %}
+            {% endif %}
+          {% endif %}
+          {% assign repo_comment = page.repo_descriptions[repo_name] | default: '' %}
+          <li class="list-group-item">
+            <div class="row">
+              <div class="col-xs-2 col-sm-2 col-md-2 text-center date-column">
+                <table class="table-cv">
+                  <tbody>
+                    <tr>
+                      <td>
+                        {% if repo_date != '' %}
+                          <span class="badge font-weight-bold danger-color-dark align-middle" style="min-width: 75px">{{ repo_date }}</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="col-xs-10 col-sm-10 col-md-10 mt-2 mt-md-0">
+                <h6 class="title font-weight-bold ml-1 ml-md-4">
+                  <a href="https://github.com/{{ repo }}" target="_blank" rel="noopener noreferrer">
+                    {{ repo_name | replace: '-', ' ' }}
+                  </a>
+                </h6>
+                {% if repo_comment != '' %}
+                  <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ repo_comment }}</h6>
+                {% endif %}
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endif %}
