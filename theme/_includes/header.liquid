@@ -156,11 +156,9 @@
                     'cursor:pointer'
                   ].join(';');
 
+                  // Title only; the description still counts when matching (see haystack above)
                   button.innerHTML =
                     '<div style="font-weight:600;">' + escapeHtml(item.title) + '</div>' +
-                    (item.description
-                      ? '<div style="font-size:.86rem; opacity:.85; margin-top:.1rem;">' + escapeHtml(item.description) + '</div>'
-                      : '') +
                     (item.section
                       ? '<div style="font-size:.75rem; opacity:.7; margin-top:.12rem;">' + escapeHtml(item.section) + '</div>'
                       : '');
