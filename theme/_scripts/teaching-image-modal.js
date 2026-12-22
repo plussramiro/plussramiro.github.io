@@ -2,11 +2,19 @@
 permalink: /assets/js/teaching-image-modal.js
 ---
 (function () {
+  // Interface text per language (content/_data/i18n.yml, key "viewer"), picked from <html lang>.
+  // Both languages are in this one file because pages under /es/ also load /assets/js/.
+  const TEXT_BY_LANG = {
+  {%- for lang in site.languages %}
+    {{ lang | jsonify }}: {{ site.data.i18n[lang].viewer | jsonify }},
+  {%- endfor %}
+  };
+  const TEXT = TEXT_BY_LANG[document.documentElement.lang] || TEXT_BY_LANG[{{ site.default_lang | jsonify }}];
   const MODAL_CLASS = "research-image-modal";
   const OPEN_CLASS = "is-open";
   const BODY_OPEN_CLASS = "research-image-modal-open";
   const TARGET_SELECTOR = ".teaching-zoomable";
-  const FALLBACK_TITLE = "Teaching figure";
+  const FALLBACK_TITLE = TEXT.teaching_figure;
   const NAV_BUTTON_BASE_STYLE =
     "position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:2.2rem;height:2.2rem;border:1px solid var(--global-divider-color);border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;";
 
@@ -35,18 +43,18 @@ permalink: /assets/js/teaching-image-modal.js
     overlay.setAttribute("aria-hidden", "true");
 
     overlay.innerHTML = `
-      <div class="research-image-modal__dialog" role="dialog" aria-modal="true" aria-label="Teaching figure">
-        <button type="button" class="research-image-modal__close" aria-label="Close image">&times;</button>
+      <div class="research-image-modal__dialog" role="dialog" aria-modal="true" aria-label="${TEXT.teaching_figure}">
+        <button type="button" class="research-image-modal__close" aria-label="${TEXT.close_image}">&times;</button>
         <button
           type="button"
           class="research-image-modal__nav research-image-modal__nav--prev"
-          aria-label="Previous image"
+          aria-label="${TEXT.previous_image}"
           style="${NAV_BUTTON_BASE_STYLE}left:.55rem;"
         >&#10094;</button>
         <button
           type="button"
           class="research-image-modal__nav research-image-modal__nav--next"
-          aria-label="Next image"
+          aria-label="${TEXT.next_image}"
           style="${NAV_BUTTON_BASE_STYLE}right:.55rem;"
         >&#10095;</button>
         <div class="research-image-modal__image-wrap">

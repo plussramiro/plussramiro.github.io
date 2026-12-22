@@ -52,6 +52,7 @@ en:
   # projects-video-modal.js)
   viewer:
     research_figure: Research figure # also the image title when a figure has none
+    teaching_figure: Teaching figure
     close_image: Close image
     previous_image: Previous image
     next_image: Next image
@@ -126,6 +127,7 @@ es:
   open_project_figure: Abrir la figura del proyecto
   viewer:
     research_figure: Figura de investigación
+    teaching_figure: Figura de docencia
     close_image: Cerrar imagen
     previous_image: Imagen anterior
     next_image: Imagen siguiente
