@@ -333,6 +333,7 @@ filtered_bibtex_keywords:
     selected,
     slides,
     supp,
+    title_es,
     video,
     website,
     website_label_es,

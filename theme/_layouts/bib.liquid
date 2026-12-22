@@ -74,14 +74,14 @@
   })();
 </script>
 {% assign t = site.data.i18n[site.active_lang] %}
-{% comment %} Per-paper text in the page's language: note_es, additional_info_es and website_label_es in papers.bib {% endcomment %}
+{% comment %} Per-paper text in the page's language: title_es, note_es, additional_info_es and website_label_es in papers.bib {% endcomment %}
 {% assign lang_suffix = '_' | append: site.active_lang %}
 {% assign note_key = 'note' | append: lang_suffix %}
 {% assign info_key = 'additional_info' | append: lang_suffix %}
 {% assign label_key = 'website_label' | append: lang_suffix %}
 {% assign entry_note = entry[note_key] | default: entry.note %}
 {% assign entry_additional_info = entry[info_key] | default: entry.additional_info %}
-{% assign entry_website_label = entry[label_key] | default: entry.website_label %}
+{% assign entry_website_label = entry[label_key] | default: entry.website_label %}{% assign title_key = 'title' | append: lang_suffix %}{% assign entry_title = entry[title_key] | default: entry.title %}
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
@@ -130,7 +130,7 @@
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
     <!-- Title -->
-    <div class="title">{{ entry.title }}</div>
+    <div class="title">{{ entry_title }}</div>
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}

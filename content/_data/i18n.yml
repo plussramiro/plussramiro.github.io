@@ -21,6 +21,7 @@ en:
   bib_in: In
   bib_abstract: Abs
   bib_cited_by: Cited by
+  bib_search_placeholder: Search publications...
   # Navbar (header.liquid). Menu labels come from each page's title; a language
   # can rename them in "nav", keyed by the page's permalink.
   nav_toggle: Toggle navigation
@@ -79,6 +80,7 @@ es:
   bib_in: En
   bib_abstract: Resumen
   bib_cited_by: Citado por
+  bib_search_placeholder: Buscar publicaciones...
   nav_toggle: Abrir o cerrar el menú
   nav_current: (página actual)
   search: Buscar
