@@ -74,9 +74,11 @@
     {% assign month_index = post.date | date: '%-m' | minus: 1 %}
     {% assign post_date = post.date | date: t.blog_date_format | replace: '{month}', t.months_long[month_index] %}
 
+    {% comment %} Reading time only when the site has the text: not for posts that just link to LinkedIn {% endcomment %}
+    {% assign read_time = '' %}
     {% if post.external_source == blank %}
       {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-    {% else %}
+    {% elsif post.feed_content %}
       {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
     {% endif %}
     <li>
@@ -100,7 +102,7 @@
       </h3>
       <p>{{ post_description }}</p>
       <p class="post-meta post-meta-desktop">
-        {{ read_time }} {{ t.blog_min_read }} &nbsp; &middot; &nbsp;
+        {% if read_time != '' %}{{ read_time }} {{ t.blog_min_read }} &nbsp; &middot; &nbsp;{% endif %}
         {{ post_date }}
         {% if post.external_source %}
         &nbsp; &middot; &nbsp; {{ post.external_source }}
@@ -122,7 +124,7 @@
   </div>
   <div class="col-12">
     <p class="post-meta post-meta-mobile">
-      {{ read_time }} {{ t.blog_min_read }} &nbsp; &middot; &nbsp;
+      {% if read_time != '' %}{{ read_time }} {{ t.blog_min_read }} &nbsp; &middot; &nbsp;{% endif %}
       {{ post_date }}
       {% if post.external_source %}
       &nbsp; &middot; &nbsp; {{ post.external_source }}
