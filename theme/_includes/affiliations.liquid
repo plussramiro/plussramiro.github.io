@@ -1,4 +1,8 @@
-{% if site.data.affiliations and site.data.affiliations.size > 0 %}
+{%- comment -%}
+  Affiliations list. Data: content/_data/affiliations.yml (Spanish text in full_name_es, role_es,
+  alt_es; dates in start / end, shown as on the CV). Interface text: content/_data/i18n.yml.
+{%- endcomment -%}
+{% assign t = site.data.i18n[site.active_lang] %}{% if site.data.affiliations and site.data.affiliations.size > 0 %}
   <style>
     .affiliations-cv .affiliation-logo-cv-link {
       display: inline-flex;
@@ -80,12 +84,12 @@
   </style>
   <section
     class="affiliations-section"
-    {% if include.show_title != false %}aria-labelledby="affiliations-title"{% else %}aria-label="Affiliations and support"{% endif %}
+    {% if include.show_title != false %}aria-labelledby="affiliations-title"{% else %}aria-label="{{ t.affiliations_label }}"{% endif %}
   >
     {% if include.show_title != false %}
       <h2 id="affiliations-title">
         <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
-        Affiliations & Support
+        {{ t.affiliations_title }}
       </h2>
     {% endif %}
 
@@ -93,22 +97,34 @@
       <div class="card mt-3 p-3">
         <ul class="card-text font-weight-light list-group list-group-flush">
           {% for affiliation in site.data.affiliations %}
-            {% assign display_name = affiliation.full_name | default: affiliation.name %}
-            {% if affiliation.alt %}
-              {% assign alt_text = affiliation.alt %}
-            {% else %}
-              {% assign alt_text = affiliation.name | append: ' logo' %}
+            {% assign lang_suffix = '_' | append: site.active_lang %}
+            {% assign full_name_key = 'full_name' | append: lang_suffix %}
+            {% assign role_key = 'role' | append: lang_suffix %}
+            {% assign alt_key = 'alt' | append: lang_suffix %}
+            {% assign display_name = affiliation[full_name_key] | default: affiliation.full_name | default: affiliation.name %}
+            {% assign role_text = affiliation[role_key] | default: affiliation.role %}
+            {% assign alt_text = affiliation[alt_key] | default: affiliation.alt %}
+            {% unless alt_text %}
+              {% assign alt_text = t.logo_alt | replace: '{name}', affiliation.name %}
+            {% endunless %}
+            {% capture start_label %}{% include cv/date_label.liquid value=affiliation.start %}{% endcapture %}
+            {% capture end_label %}{% include cv/date_label.liquid value=affiliation.end %}{% endcapture %}
+            {% assign start_label = start_label | strip %}
+            {% assign end_label = end_label | strip %}
+            {% assign period = start_label %}
+            {% if end_label != '' and end_label != start_label %}
+              {% assign period = start_label | append: ' - ' | append: end_label %}
             {% endif %}
             <li class="list-group-item">
               <div class="row">
                 <div class="col-xs-2 col-sm-2 col-md-2 text-center date-column">
                   <table class="table-cv">
                     <tbody>
-                      {% if affiliation.period %}
+                      {% if period != '' %}
                         <tr>
                           <td>
                             <span class="badge font-weight-bold danger-color-dark align-middle" style="min-width: 75px">
-                              {{ affiliation.period }}
+                              {{ period }}
                             </span>
                           </td>
                         </tr>
@@ -119,11 +135,10 @@
                             <div class="affiliation-logos-cv">
                               {% for logo_item in affiliation.logos %}
                                 {% assign logo_name = logo_item.name | default: affiliation.name %}
-                                {% if logo_item.alt %}
-                                  {% assign logo_alt = logo_item.alt %}
-                                {% else %}
-                                  {% assign logo_alt = logo_name | append: ' logo' %}
-                                {% endif %}
+                                {% assign logo_alt = logo_item[alt_key] | default: logo_item.alt %}
+                                {% unless logo_alt %}
+                                  {% assign logo_alt = t.logo_alt | replace: '{name}', logo_name %}
+                                {% endunless %}
                                 <a
                                   class="affiliation-logo-cv-link affiliation-logo-cv-link-multi"
                                   href="{{ logo_item.url | default: affiliation.url }}"
@@ -165,8 +180,8 @@
                 </div>
                 <div class="col-xs-10 col-sm-10 col-md-10 mt-2 mt-md-0">
                   <h6 class="title font-weight-bold ml-1 ml-md-4">{{ display_name }}</h6>
-                  {% if affiliation.role %}
-                    <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ affiliation.role }}</h6>
+                  {% if role_text %}
+                    <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ role_text }}</h6>
                   {% endif %}
                 </div>
               </div>

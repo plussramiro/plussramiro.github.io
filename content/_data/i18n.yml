@@ -98,6 +98,11 @@ en:
   blog_min_read: min read
   blog_date_format: "%B %d, %Y" # Ruby date format; {month} is replaced by months_long
   blog_image_alt: image
+  # Affiliations page (theme/_includes/affiliations.liquid). Each affiliation can carry
+  # full_name_es, role_es and alt_es in content/_data/affiliations.yml.
+  affiliations_title: "Affiliations & Support"
+  affiliations_label: Affiliations and support
+  logo_alt: "{name} logo" # image text when an affiliation has no alt
 
 es:
   lang_name: Español
@@ -206,6 +211,9 @@ es:
   blog_date_format: "%-d de {month} de %Y"
   months_long: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
   blog_image_alt: imagen
+  affiliations_title: Afiliaciones y apoyo
+  affiliations_label: Afiliaciones y apoyo
+  logo_alt: "Logo de {name}"
   nav:
     /projects/: Proyectos
     /publications/: Publicaciones
