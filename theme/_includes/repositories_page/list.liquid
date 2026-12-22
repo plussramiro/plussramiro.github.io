@@ -100,7 +100,7 @@
             {% assign start_label = start_label | strip %}
             {% assign end_label = end_label | strip %}
             {% if end_label != '' %}
-              {% assign repo_date = start_label | append: ' - ' | append: end_label %}
+              {% assign repo_date = start_label | append: ' -<br>' | append: end_label %}
             {% else %}
               {% assign repo_date = start_label %}
             {% endif %}

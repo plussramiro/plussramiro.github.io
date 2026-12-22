@@ -19,7 +19,7 @@
 
         {% if start_date_label != '' %}
           {% if end_date_label != '' %}
-            {% assign display_date = start_date_label | append: ' - ' | append: end_date_label %}
+            {% assign display_date = start_date_label | append: ' -<br>' | append: end_date_label %}
           {% else %}
             {% assign display_date = start_date_label %}
           {% endif %}

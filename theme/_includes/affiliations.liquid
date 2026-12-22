@@ -113,7 +113,7 @@
             {% assign end_label = end_label | strip %}
             {% assign period = start_label %}
             {% if end_label != '' and end_label != start_label %}
-              {% assign period = start_label | append: ' - ' | append: end_label %}
+              {% assign period = start_label | append: ' -<br>' | append: end_label %}
             {% endif %}
             <li class="list-group-item">
               <div class="row">

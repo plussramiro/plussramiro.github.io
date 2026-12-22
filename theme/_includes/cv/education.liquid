@@ -23,7 +23,7 @@
           {% assign end_label = end_label_raw | strip %}
 
           {% if start_label != '' %}
-            {% assign date = start_label | append: ' - ' | append: end_label %}
+            {% assign date = start_label | append: ' -<br>' | append: end_label %}
           {% else %}
             {% assign date = null %}
           {% endif %}

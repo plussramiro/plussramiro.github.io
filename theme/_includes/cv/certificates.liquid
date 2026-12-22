@@ -18,7 +18,7 @@
 
       {% if start_label != '' %}
         {% if end_label != '' and end_label != start_label %}
-          {% assign cert_date_label = start_label | append: ' - ' | append: end_label %}
+          {% assign cert_date_label = start_label | append: ' -<br>' | append: end_label %}
         {% else %}
           {% assign cert_date_label = start_label %}
         {% endif %}
