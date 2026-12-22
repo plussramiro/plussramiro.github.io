@@ -8,6 +8,10 @@ thumbnail_crop: true
 thumbnail_position: "100% 58%"
 thumbnail_zoom: 1.7
 thumbnail_alt: "A simulated fly inside a Minecraft environment."
+# Spanish text for the Spanish blog list (/es/blog/); the post itself is on LinkedIn, in English
+title_es: "La simulación no es la mosca"
+description_es: "Un conectoma describe la estructura neuronal. Reconstruir la función y el comportamiento requiere además dinámica, retroalimentación sensorial, biomecánica e interacción con el entorno."
+thumbnail_alt_es: "Una mosca simulada dentro de un entorno de Minecraft."
 redirect: https://www.linkedin.com/posts/ramiropluss_connectomics-drosophila-neuroscience-activity-7504942727722106880-fhPH
 external_source: LinkedIn
 tags: [connectomics, drosophila, neural-dynamics]

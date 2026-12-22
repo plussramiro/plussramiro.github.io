@@ -4,6 +4,9 @@ title: "Beyond the Hype: Closing the Loop in Drosophila Connectomics"
 date: 2026-03-16 10:00:00 -0300
 description: "What matters most is closing the loop between structure, dynamics, embodiment, and sensorimotor feedback, not isolated brain or body simulations."
 thumbnail: /assets/img/blog/post_fly.png
+# Spanish text for the Spanish blog list (/es/blog/); the post itself is on LinkedIn, in English
+title_es: "Más allá del entusiasmo: cerrar el lazo en la conectómica de Drosophila"
+description_es: "Lo más importante es cerrar el lazo entre estructura, dinámica, corporización y retroalimentación sensoriomotora, y no simular el cerebro o el cuerpo por separado."
 redirect: https://www.linkedin.com/posts/ramiropluss_drosophila-connectomics-computationalneuroscience-activity-7439465996320399360-3kRx?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVJGuoBB-oumA-i9coWdEvWhCdSTtM25z0
 external_source: LinkedIn
 tags: [connectomics, drosophila, motor-control]

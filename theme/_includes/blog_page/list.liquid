@@ -1,0 +1,144 @@
+{%- comment -%}
+  Blog post list, shared by blog.md and blog.es.md.
+  - Heading texts: the page's front matter (blog_heading, blog_subheading, optional blog_note).
+  - "min read", date format, month names: content/_data/i18n.yml.
+  - Spanish titles and descriptions: title_es, description_es, thumbnail_alt_es in each post.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[site.active_lang] -%}
+<style>
+  .post-thumbnail-crop {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+
+  .post-thumbnail-crop .card-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: right center;
+  }
+
+  .post-meta-mobile {
+    display: none;
+  }
+
+  @media (max-width: 767.98px) {
+    .post .header-bar h1 {
+      font-size: clamp(2.3rem, 13vw, 3.3rem);
+      line-height: 1.04;
+    }
+
+    .post .header-bar h2 {
+      font-size: clamp(1.15rem, 8vw, 2rem);
+      line-height: 1.2;
+    }
+
+    .post .blog-post-list-row .col-sm-4 {
+      margin-top: 0.6rem;
+    }
+
+    .post .post-meta-desktop {
+      display: none;
+    }
+
+    .post .post-meta-mobile {
+      display: block;
+      margin-top: 0.85rem;
+    }
+  }
+</style>
+
+<div class="post">
+  <div class="header-bar">
+    <h1>{{ page.blog_heading }}</h1>
+    <h2>{{ page.blog_subheading }}</h2>
+    {% if page.blog_note %}<p class="post-meta mt-3 mb-0">{{ page.blog_note }}</p>{% endif %}
+  </div>
+
+  <ul class="post-list">
+
+    {% if page.pagination.enabled %}
+      {% assign postlist = paginator.posts %}
+    {% else %}
+      {% assign postlist = site.posts %}
+    {% endif %}
+
+    {% assign title_key = 'title_' | append: site.active_lang %}
+    {% assign description_key = 'description_' | append: site.active_lang %}
+    {% assign thumbnail_alt_key = 'thumbnail_alt_' | append: site.active_lang %}
+    {% for post in postlist %}
+    {% assign post_title = post[title_key] | default: post.title %}
+    {% assign post_description = post[description_key] | default: post.description %}
+    {% assign post_thumbnail_alt = post[thumbnail_alt_key] | default: post.thumbnail_alt %}
+    {% assign month_index = post.date | date: '%-m' | minus: 1 %}
+    {% assign post_date = post.date | date: t.blog_date_format | replace: '{month}', t.months_long[month_index] %}
+
+    {% if post.external_source == blank %}
+      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+    {% else %}
+      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+    {% endif %}
+    <li>
+
+{% if post.thumbnail %}
+
+<div class="row blog-post-list-row">
+          <div class="col-sm-8">
+{% endif %}
+        <h3>
+        {% if post.redirect == blank %}
+          <a class="post-title" href="{{ post.url | relative_url }}">{{ post_title }}</a>
+        {% elsif post.redirect contains '://' %}
+          <a class="post-title" href="{{ post.redirect }}" target="_blank" style="display: inline">{{ post_title }}</a>
+          <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: baseline; margin-left: 0.18rem;">
+            <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        {% else %}
+          <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post_title }}</a>
+        {% endif %}
+      </h3>
+      <p>{{ post_description }}</p>
+      <p class="post-meta post-meta-desktop">
+        {{ read_time }} {{ t.blog_min_read }} &nbsp; &middot; &nbsp;
+        {{ post_date }}
+        {% if post.external_source %}
+        &nbsp; &middot; &nbsp; {{ post.external_source }}
+        {% endif %}
+      </p>
+
+{% if post.thumbnail %}
+
+</div>
+
+  <div class="col-sm-4">
+    {% if post.thumbnail_crop %}
+    <div class="post-thumbnail-crop">
+      <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-position: {{ post.thumbnail_position | default: '50% 50%' }}; transform: scale({{ post.thumbnail_zoom | default: 1 }})" alt="{{ post_thumbnail_alt | default: post_title | escape }}">
+    </div>
+    {% else %}
+    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; width: 100%; height: auto" alt="{{ t.blog_image_alt }}">
+    {% endif %}
+  </div>
+  <div class="col-12">
+    <p class="post-meta post-meta-mobile">
+      {{ read_time }} {{ t.blog_min_read }} &nbsp; &middot; &nbsp;
+      {{ post_date }}
+      {% if post.external_source %}
+      &nbsp; &middot; &nbsp; {{ post.external_source }}
+      {% endif %}
+    </p>
+  </div>
+</div>
+{% endif %}
+    </li>
+
+    {% endfor %}
+
+  </ul>
+
+{% if page.pagination.enabled %}
+{% include pagination.liquid %}
+{% endif %}
+
+</div>

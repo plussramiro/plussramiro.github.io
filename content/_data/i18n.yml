@@ -93,6 +93,11 @@ en:
       skills: "Technical Skills & Languages"
       volunteer: Volunteering
       industry-experience: Industry Experience
+  # Blog list (theme/_includes/blog_page/list.liquid). A post can carry title_es,
+  # description_es and thumbnail_alt_es for the Spanish list.
+  blog_min_read: min read
+  blog_date_format: "%B %d, %Y" # Ruby date format; {month} is replaced by months_long
+  blog_image_alt: image
 
 es:
   lang_name: Español
@@ -197,6 +202,10 @@ es:
       skills: Habilidades técnicas e idiomas
       volunteer: Voluntariado
       industry-experience: Experiencia en el sector privado
+  blog_min_read: min de lectura
+  blog_date_format: "%-d de {month} de %Y"
+  months_long: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+  blog_image_alt: imagen
   nav:
     /projects/: Proyectos
     /publications/: Publicaciones
