@@ -1,0 +1,35 @@
+{%- comment -%} Search box filter of the Media page, shared by media.md and media.es.md. It matches the
+  words in each card's data-media-search attribute. {%- endcomment -%}
+<script type="module">
+  import { highlightSearchTerm } from "{{ '/assets/js/highlight-search-term.js' | relative_url | bust_file_cache }}";
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('media-search');
+    if (!searchInput) return;
+
+    const entries = Array.from(document.querySelectorAll('[data-media-search]'));
+    const yearGroups = Array.from(document.querySelectorAll('.media-year-group'));
+
+    const applyFilter = () => {
+      const query = (searchInput.value || '').toLowerCase().trim();
+
+      entries.forEach((entry) => {
+        const target = (entry.getAttribute('data-media-search') || '').toLowerCase();
+        const matches = query === '' || target.includes(query);
+        entry.classList.toggle('unloaded', !matches);
+      });
+
+      yearGroups.forEach((group) => {
+        const hasVisibleEntry = group.querySelector('[data-media-search]:not(.unloaded)');
+        group.classList.toggle('unloaded', !hasVisibleEntry);
+      });
+
+      if (CSS.highlights) {
+        highlightSearchTerm({ search: query, selector: '.media-card:not(.unloaded)' });
+      }
+    };
+
+    searchInput.addEventListener('input', applyFilter);
+    applyFilter();
+  });
+</script>
