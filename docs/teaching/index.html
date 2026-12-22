@@ -11,6 +11,9 @@
 
 
 
+
+
+
 <!-- Standard metadata -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -260,7 +263,13 @@
     }
   }
 </style>
+
+
 <link rel="canonical" href="https://plussramiro.github.io/teaching/">
+<link rel="alternate" hreflang="en" href="https://plussramiro.github.io/teaching/">
+<link rel="alternate" hreflang="x-default" href="https://plussramiro.github.io/teaching/">
+<link rel="alternate" hreflang="es" href="https://plussramiro.github.io/es/teaching/">
+
 
 
   <!-- Dark Mode -->
@@ -288,7 +297,8 @@
   <!-- Body -->
   <body class="fixed-top-nav ">
     <!-- Header -->
-    <header>
+    
+<header>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-lg fixed-top" role="navigation">
     <div class="container">
@@ -297,8 +307,264 @@
           Ramiro Plüss
         </a>
       
+      <!-- Search, theme and language: outside the collapsible menu, so phones and tablets show them in the top bar -->
+      <div class="navbar-tools">
+        
+          <!-- Search -->
+          <button id="search-toggle" type="button" title="Search" onclick="return window.__alfolioOpenSearchFromHeader ? window.__alfolioOpenSearchFromHeader(event) : false;">
+            <span class="nav-link"><i class="fa-solid fa-magnifying-glass"></i><span class="sr-only">Search (Ctrl+K)</span></span>
+          </button>
+          <script>
+            (function () {
+              if (window.__alfolioHeaderSearchInitialized) return;
+              window.__alfolioHeaderSearchInitialized = true;
+
+              function escapeHtml(text) {
+                return String(text || '')
+                  .replace(/&/g, '&amp;')
+                  .replace(/</g, '&lt;')
+                  .replace(/>/g, '&gt;')
+                  .replace(/"/g, '&quot;')
+                  .replace(/'/g, '&#39;');
+              }
+
+              function getNinjaItems() {
+                var ninja = document.querySelector('ninja-keys');
+                if (!ninja || !Array.isArray(ninja.data)) return [];
+                return ninja.data.filter(function (item) {
+                  return item && typeof item.title === 'string' && typeof item.handler === 'function';
+                });
+              }
+
+              function getNavItems() {
+                var links = document.querySelectorAll('.navbar-nav a.nav-link[href]');
+                var items = [];
+
+                links.forEach(function (link, index) {
+                  var title = (link.textContent || '').trim();
+                  var href = link.getAttribute('href');
+                  if (!title || !href || href === '#') return;
+
+                  items.push({
+                    id: 'nav-fallback-' + index,
+                    title: title,
+                    section: 'Navigation',
+                    handler: function () {
+                      window.location.href = href;
+                    }
+                  });
+                });
+
+                return items;
+              }
+
+              function getSearchItems() {
+                var ninjaItems = getNinjaItems();
+                return ninjaItems.length ? ninjaItems : getNavItems();
+              }
+
+              function ensureFallbackModal() {
+                var existing = document.getElementById('alfolio-search-fallback');
+                if (existing) return existing;
+
+                var overlay = document.createElement('div');
+                overlay.id = 'alfolio-search-fallback';
+                overlay.style.cssText = [
+                  'position:fixed',
+                  'inset:0',
+                  'display:none',
+                  'align-items:flex-start',
+                  'justify-content:center',
+                  'padding:8vh 1rem 1rem',
+                  'background:rgba(0,0,0,.35)',
+                  'z-index:2100'
+                ].join(';');
+
+                overlay.innerHTML =
+                  '<div style="width:min(760px,100%); background:var(--global-card-bg-color,#fff); color:var(--global-text-color,#111); border:1px solid var(--global-divider-color,#ddd); border-radius:12px; box-shadow:0 12px 36px rgba(0,0,0,.22); overflow:hidden;">' +
+                  '  <div style="padding:.75rem; border-bottom:1px solid var(--global-divider-color,#ddd);">' +
+                  '    <input id="alfolio-search-input" type="text" placeholder="Type to search..." style="width:100%; border:0; outline:0; background:transparent; color:inherit; font-size:1rem;" />' +
+                  '  </div>' +
+                  '  <div id="alfolio-search-results" style="max-height:55vh; overflow:auto; padding:.35rem;"></div>' +
+                  '</div>';
+
+                overlay.addEventListener('click', function (e) {
+                  if (e.target === overlay) closeFallbackSearch();
+                });
+
+                document.body.appendChild(overlay);
+                return overlay;
+              }
+
+              function renderFallbackResults(query) {
+                var resultsContainer = document.getElementById('alfolio-search-results');
+                if (!resultsContainer) return;
+
+                var q = String(query || '').trim().toLowerCase();
+                var results = getSearchItems();
+
+                if (q) {
+                  results = results.filter(function (item) {
+                    var haystack = [item.title, item.description || '', item.section || ''].join(' ').toLowerCase();
+                    return haystack.indexOf(q) !== -1;
+                  });
+                }
+
+                results = results.slice(0, 15);
+
+                if (!results.length) {
+                  resultsContainer.innerHTML =
+                    '<div style="padding:.8rem; color:var(--global-text-color-light,#666);">No results found.</div>';
+                  return;
+                }
+
+                resultsContainer.innerHTML = '';
+                results.forEach(function (item, idx) {
+                  var button = document.createElement('button');
+                  button.type = 'button';
+                  button.style.cssText = [
+                    'width:100%',
+                    'text-align:left',
+                    'border:0',
+                    'background:transparent',
+                    'color:inherit',
+                    'padding:.55rem .6rem',
+                    'border-radius:8px',
+                    'cursor:pointer'
+                  ].join(';');
+
+                  // Title only; the description still counts when matching (see haystack above)
+                  button.innerHTML =
+                    '<div style="font-weight:600;">' + escapeHtml(item.title) + '</div>' +
+                    (item.section
+                      ? '<div style="font-size:.75rem; opacity:.7; margin-top:.12rem;">' + escapeHtml(item.section) + '</div>'
+                      : '');
+
+                  button.addEventListener('mouseenter', function () {
+                    button.style.background = 'var(--global-bg-color, rgba(0,0,0,.03))';
+                  });
+                  button.addEventListener('mouseleave', function () {
+                    button.style.background = 'transparent';
+                  });
+                  button.addEventListener('click', function () {
+                    closeFallbackSearch();
+                    item.handler();
+                  });
+
+                  if (idx === 0) button.id = 'alfolio-search-first-result';
+                  resultsContainer.appendChild(button);
+                });
+              }
+
+              function openFallbackSearch() {
+                var overlay = ensureFallbackModal();
+                overlay.style.display = 'flex';
+
+                var input = document.getElementById('alfolio-search-input');
+                if (!input) return;
+
+                input.value = '';
+                renderFallbackResults('');
+
+                input.oninput = function () {
+                  renderFallbackResults(input.value);
+                };
+                input.onkeydown = function (e) {
+                  if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeFallbackSearch();
+                    return;
+                  }
+                  if (e.key === 'Enter') {
+                    var first = document.getElementById('alfolio-search-first-result');
+                    if (first) {
+                      e.preventDefault();
+                      first.click();
+                    }
+                  }
+                };
+
+                setTimeout(function () {
+                  input.focus();
+                }, 0);
+              }
+
+              function closeFallbackSearch() {
+                var overlay = document.getElementById('alfolio-search-fallback');
+                if (!overlay) return;
+                overlay.style.display = 'none';
+              }
+
+              function openFromHeader(event) {
+                if (event && typeof event.preventDefault === 'function') event.preventDefault();
+
+                try {
+                  if (typeof window.openSearchModal === 'function' && window.openSearchModal !== openFromHeader) {
+                    window.openSearchModal();
+                    return false;
+                  }
+                } catch (e) {
+                  // Fall back to inline modal if external search scripts fail.
+                }
+
+                var ninja = document.querySelector('ninja-keys');
+                if (ninja && typeof ninja.open === 'function') {
+                  ninja.open();
+                  return false;
+                }
+
+                openFallbackSearch();
+                return false;
+              }
+
+              window.__alfolioOpenSearchFromHeader = openFromHeader;
+              if (typeof window.openSearchModal !== 'function') {
+                window.openSearchModal = openFromHeader;
+              }
+
+              if (!window.__alfolioSearchShortcutInitialized) {
+                window.__alfolioSearchShortcutInitialized = true;
+                document.addEventListener('keydown', function (event) {
+                  if (event.defaultPrevented) return;
+                  if ((event.target && event.target.isContentEditable) || /^(INPUT|TEXTAREA|SELECT)$/.test((event.target || {}).tagName || '')) {
+                    return;
+                  }
+                  if ((event.ctrlKey || event.metaKey) && !event.altKey && String(event.key || '').toLowerCase() === 'k') {
+                    event.preventDefault();
+                    openFromHeader();
+                  }
+                });
+              }
+            })();
+          </script>
+        
+        
+          <!-- Toogle theme mode -->
+          <button id="light-toggle" type="button" title="Switch between light and dark mode" aria-label="Switch between light and dark mode">
+            <span class="theme-switch" aria-hidden="true">
+              <span class="theme-switch__opt theme-switch__opt--light">
+
+  <svg class="theme-switch__icon" viewbox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M362 1Q369 5 371 13L391 121L499 141Q507 143 511 150Q514 158 509 166L447 256L509 346Q514 354 511 362Q507 369 499 371L391 391L371 499Q369 507 362 511Q354 514 346 509L256 447L166 509Q158 514 151 511Q143 507 141 499L121 391L13 371Q5 369 1 362Q-2 354 3 346L65 256L3 166Q-2 158 1 151Q5 143 13 141L121 121L141 13Q143 5 151 1Q158 -2 166 3L256 65L346 3Q354 -2 362 1ZM160 256Q160 230 173 208Q186 186 208 173Q231 160 256 160Q281 160 304 173Q326 186 339 208Q352 230 352 256Q352 282 339 304Q326 326 304 339Q281 352 256 352Q231 352 208 339Q186 326 173 304Q160 282 160 256ZM384 256Q384 221 367 192Q350 163 320 145Q290 128 256 128Q222 128 192 145Q162 163 145 192Q128 221 128 256Q128 291 145 320Q162 349 192 367Q222 384 256 384Q290 384 320 367Q350 349 367 320Q384 291 384 256Z"></path></svg>
+
+</span>
+              <span class="theme-switch__opt theme-switch__opt--dark">
+
+  <svg class="theme-switch__icon" viewbox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M224 32Q161 33 111 63Q60 92 30 143Q1 193 0 256Q1 319 31 369Q60 420 111 449Q161 479 224 480Q317 478 379 417Q387 408 382 398Q377 388 365 389Q351 392 335 392Q261 390 211 340Q162 291 160 216Q160 166 184 126Q209 86 249 63Q259 57 257 45Q254 35 242 33Q233 32 223 32Z"></path></svg>
+
+</span>
+            </span>
+          </button>
+        
+        
+          <!-- Language switch (jekyll-polyglot): current language highlighted, the other one links to this page in that language -->
+          
+          <div class="lang-switch">
+<span class="lang-switch__opt lang-switch__opt--active" lang="en" aria-current="true">en</span><span class="lang-switch__sep" aria-hidden="true">|</span><a class="lang-switch__opt" lang="es" hreflang="es" title="Ver en español" aria-label="Ver en español" href="/es/teaching/">es</a>
+</div>
+        
+      </div>
       <!-- Navbar Toggle -->
-      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="sr-only">Toggle navigation</span>
         <span class="icon-bar top-bar"></span>
         <span class="icon-bar middle-bar"></span>
@@ -450,15 +716,15 @@
                   <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
                     
                       
-                        <a class="dropdown-item " href="/media/">Media</a>
-                      
-                    
-                      
                         <a class="dropdown-item " href="/repositories/">Repositories</a>
                       
                     
                       
                         <a class="dropdown-item " href="/teaching/">Teaching</a>
+                      
+                    
+                      
+                        <a class="dropdown-item " href="/media/">Media</a>
                       
                     
                       
@@ -474,13 +740,6 @@
                 
                   
                     <li class="nav-item d-lg-none ">
-                      <a class="nav-link" href="/media/">Media
-                      </a>
-                    </li>
-                  
-                
-                  
-                    <li class="nav-item d-lg-none ">
                       <a class="nav-link" href="/repositories/">Repositories
                       </a>
                     </li>
@@ -489,6 +748,13 @@
                   
                     <li class="nav-item d-lg-none ">
                       <a class="nav-link" href="/teaching/">Teaching
+                      </a>
+                    </li>
+                  
+                
+                  
+                    <li class="nav-item d-lg-none ">
+                      <a class="nav-link" href="/media/">Media
                       </a>
                     </li>
                   
@@ -519,258 +785,6 @@
             
           
             
-          
-          
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" type="button" title="Search" onclick="return window.__alfolioOpenSearchFromHeader ? window.__alfolioOpenSearchFromHeader(event) : false;">
-                <span class="nav-link"><i class="fa-solid fa-magnifying-glass"></i><span class="sr-only">Search (Ctrl+K)</span></span>
-              </button>
-            </li>
-            <script>
-              (function () {
-                if (window.__alfolioHeaderSearchInitialized) return;
-                window.__alfolioHeaderSearchInitialized = true;
-
-                function escapeHtml(text) {
-                  return String(text || '')
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#39;');
-                }
-
-                function getNinjaItems() {
-                  var ninja = document.querySelector('ninja-keys');
-                  if (!ninja || !Array.isArray(ninja.data)) return [];
-                  return ninja.data.filter(function (item) {
-                    return item && typeof item.title === 'string' && typeof item.handler === 'function';
-                  });
-                }
-
-                function getNavItems() {
-                  var links = document.querySelectorAll('.navbar-nav a.nav-link[href]');
-                  var items = [];
-
-                  links.forEach(function (link, index) {
-                    var title = (link.textContent || '').trim();
-                    var href = link.getAttribute('href');
-                    if (!title || !href || href === '#') return;
-
-                    items.push({
-                      id: 'nav-fallback-' + index,
-                      title: title,
-                      section: 'Navigation',
-                      handler: function () {
-                        window.location.href = href;
-                      }
-                    });
-                  });
-
-                  return items;
-                }
-
-                function getSearchItems() {
-                  var ninjaItems = getNinjaItems();
-                  return ninjaItems.length ? ninjaItems : getNavItems();
-                }
-
-                function ensureFallbackModal() {
-                  var existing = document.getElementById('alfolio-search-fallback');
-                  if (existing) return existing;
-
-                  var overlay = document.createElement('div');
-                  overlay.id = 'alfolio-search-fallback';
-                  overlay.style.cssText = [
-                    'position:fixed',
-                    'inset:0',
-                    'display:none',
-                    'align-items:flex-start',
-                    'justify-content:center',
-                    'padding:8vh 1rem 1rem',
-                    'background:rgba(0,0,0,.35)',
-                    'z-index:2100'
-                  ].join(';');
-
-                  overlay.innerHTML =
-                    '<div style="width:min(760px,100%); background:var(--global-card-bg-color,#fff); color:var(--global-text-color,#111); border:1px solid var(--global-divider-color,#ddd); border-radius:12px; box-shadow:0 12px 36px rgba(0,0,0,.22); overflow:hidden;">' +
-                    '  <div style="padding:.75rem; border-bottom:1px solid var(--global-divider-color,#ddd);">' +
-                    '    <input id="alfolio-search-input" type="text" placeholder="Type to search..." style="width:100%; border:0; outline:0; background:transparent; color:inherit; font-size:1rem;" />' +
-                    '  </div>' +
-                    '  <div id="alfolio-search-results" style="max-height:55vh; overflow:auto; padding:.35rem;"></div>' +
-                    '</div>';
-
-                  overlay.addEventListener('click', function (e) {
-                    if (e.target === overlay) closeFallbackSearch();
-                  });
-
-                  document.body.appendChild(overlay);
-                  return overlay;
-                }
-
-                function renderFallbackResults(query) {
-                  var resultsContainer = document.getElementById('alfolio-search-results');
-                  if (!resultsContainer) return;
-
-                  var q = String(query || '').trim().toLowerCase();
-                  var results = getSearchItems();
-
-                  if (q) {
-                    results = results.filter(function (item) {
-                      var haystack = [item.title, item.description || '', item.section || ''].join(' ').toLowerCase();
-                      return haystack.indexOf(q) !== -1;
-                    });
-                  }
-
-                  results = results.slice(0, 15);
-
-                  if (!results.length) {
-                    resultsContainer.innerHTML =
-                      '<div style="padding:.8rem; color:var(--global-text-color-light,#666);">No results found.</div>';
-                    return;
-                  }
-
-                  resultsContainer.innerHTML = '';
-                  results.forEach(function (item, idx) {
-                    var button = document.createElement('button');
-                    button.type = 'button';
-                    button.style.cssText = [
-                      'width:100%',
-                      'text-align:left',
-                      'border:0',
-                      'background:transparent',
-                      'color:inherit',
-                      'padding:.55rem .6rem',
-                      'border-radius:8px',
-                      'cursor:pointer'
-                    ].join(';');
-
-                    button.innerHTML =
-                      '<div style="font-weight:600;">' + escapeHtml(item.title) + '</div>' +
-                      (item.description
-                        ? '<div style="font-size:.86rem; opacity:.85; margin-top:.1rem;">' + escapeHtml(item.description) + '</div>'
-                        : '') +
-                      (item.section
-                        ? '<div style="font-size:.75rem; opacity:.7; margin-top:.12rem;">' + escapeHtml(item.section) + '</div>'
-                        : '');
-
-                    button.addEventListener('mouseenter', function () {
-                      button.style.background = 'var(--global-bg-color, rgba(0,0,0,.03))';
-                    });
-                    button.addEventListener('mouseleave', function () {
-                      button.style.background = 'transparent';
-                    });
-                    button.addEventListener('click', function () {
-                      closeFallbackSearch();
-                      item.handler();
-                    });
-
-                    if (idx === 0) button.id = 'alfolio-search-first-result';
-                    resultsContainer.appendChild(button);
-                  });
-                }
-
-                function openFallbackSearch() {
-                  var overlay = ensureFallbackModal();
-                  overlay.style.display = 'flex';
-
-                  var input = document.getElementById('alfolio-search-input');
-                  if (!input) return;
-
-                  input.value = '';
-                  renderFallbackResults('');
-
-                  input.oninput = function () {
-                    renderFallbackResults(input.value);
-                  };
-                  input.onkeydown = function (e) {
-                    if (e.key === 'Escape') {
-                      e.preventDefault();
-                      closeFallbackSearch();
-                      return;
-                    }
-                    if (e.key === 'Enter') {
-                      var first = document.getElementById('alfolio-search-first-result');
-                      if (first) {
-                        e.preventDefault();
-                        first.click();
-                      }
-                    }
-                  };
-
-                  setTimeout(function () {
-                    input.focus();
-                  }, 0);
-                }
-
-                function closeFallbackSearch() {
-                  var overlay = document.getElementById('alfolio-search-fallback');
-                  if (!overlay) return;
-                  overlay.style.display = 'none';
-                }
-
-                function openFromHeader(event) {
-                  if (event && typeof event.preventDefault === 'function') event.preventDefault();
-
-                  try {
-                    if (typeof window.openSearchModal === 'function' && window.openSearchModal !== openFromHeader) {
-                      window.openSearchModal();
-                      return false;
-                    }
-                  } catch (e) {
-                    // Fall back to inline modal if external search scripts fail.
-                  }
-
-                  var ninja = document.querySelector('ninja-keys');
-                  if (ninja && typeof ninja.open === 'function') {
-                    ninja.open();
-                    return false;
-                  }
-
-                  openFallbackSearch();
-                  return false;
-                }
-
-                window.__alfolioOpenSearchFromHeader = openFromHeader;
-                if (typeof window.openSearchModal !== 'function') {
-                  window.openSearchModal = openFromHeader;
-                }
-
-                if (!window.__alfolioSearchShortcutInitialized) {
-                  window.__alfolioSearchShortcutInitialized = true;
-                  document.addEventListener('keydown', function (event) {
-                    if (event.defaultPrevented) return;
-                    if ((event.target && event.target.isContentEditable) || /^(INPUT|TEXTAREA|SELECT)$/.test((event.target || {}).tagName || '')) {
-                      return;
-                    }
-                    if ((event.ctrlKey || event.metaKey) && !event.altKey && String(event.key || '').toLowerCase() === 'k') {
-                      event.preventDefault();
-                      openFromHeader();
-                    }
-                  });
-                }
-              })();
-            </script>
-          
-          
-            <!-- Toogle theme mode -->
-            <li class="toggle-container">
-              <button id="light-toggle" type="button" title="Switch between light and dark mode" aria-label="Switch between light and dark mode">
-                <span class="theme-switch" aria-hidden="true">
-                  <span class="theme-switch__opt theme-switch__opt--light">
-
-  <svg class="theme-switch__icon" viewbox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M362 1Q369 5 371 13L391 121L499 141Q507 143 511 150Q514 158 509 166L447 256L509 346Q514 354 511 362Q507 369 499 371L391 391L371 499Q369 507 362 511Q354 514 346 509L256 447L166 509Q158 514 151 511Q143 507 141 499L121 391L13 371Q5 369 1 362Q-2 354 3 346L65 256L3 166Q-2 158 1 151Q5 143 13 141L121 121L141 13Q143 5 151 1Q158 -2 166 3L256 65L346 3Q354 -2 362 1ZM160 256Q160 230 173 208Q186 186 208 173Q231 160 256 160Q281 160 304 173Q326 186 339 208Q352 230 352 256Q352 282 339 304Q326 326 304 339Q281 352 256 352Q231 352 208 339Q186 326 173 304Q160 282 160 256ZM384 256Q384 221 367 192Q350 163 320 145Q290 128 256 128Q222 128 192 145Q162 163 145 192Q128 221 128 256Q128 291 145 320Q162 349 192 367Q222 384 256 384Q290 384 320 367Q350 349 367 320Q384 291 384 256Z"></path></svg>
-
-</span>
-                  <span class="theme-switch__opt theme-switch__opt--dark">
-
-  <svg class="theme-switch__icon" viewbox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M224 32Q161 33 111 63Q60 92 30 143Q1 193 0 256Q1 319 31 369Q60 420 111 449Q161 479 224 480Q317 478 379 417Q387 408 382 398Q377 388 365 389Q351 392 335 392Q261 390 211 340Q162 291 160 216Q160 166 184 126Q209 86 249 63Q259 57 257 45Q254 35 242 33Q233 32 223 32Z"></path></svg>
-
-</span>
-                </span>
-              </button>
-            </li>
           
         </ul>
       </div>
@@ -1024,6 +1038,9 @@
   <!-- Search -->
   <script type="module" src="/assets/js/search/ninja-keys.min.js"></script>
   <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+  
+    
+  
   <script src="/assets/js/search-setup.js"></script>
   <script src="/assets/js/search-data.js"></script>
   <script src="/assets/js/shortcut-key.js"></script>

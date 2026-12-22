@@ -1,8 +1,15 @@
 (function () {
+  // Interface text per language (content/_data/i18n.yml, key "viewer"), picked from <html lang>.
+  // Both languages are in this one file because pages under /es/ also load /assets/js/.
+  const TEXT_BY_LANG = {
+    "en": {"research_figure":"Research figure","teaching_figure":"Teaching figure","close_image":"Close image","previous_image":"Previous image","next_image":"Next image","watch_demo":"Watch demo","project_video":"Project Video","video_preview":"Video preview","close_video":"Close video","video_frame":"Project video","open_in_youtube":"Open in YouTube"},
+    "es": {"research_figure":"Figura de investigación","teaching_figure":"Figura de docencia","close_image":"Cerrar imagen","previous_image":"Imagen anterior","next_image":"Imagen siguiente","watch_demo":"Ver demo","project_video":"Video del proyecto","video_preview":"Vista previa del video","close_video":"Cerrar video","video_frame":"Video del proyecto","open_in_youtube":"Abrir en YouTube"},
+  };
+  const TEXT = TEXT_BY_LANG[document.documentElement.lang] || TEXT_BY_LANG["en"];
   const YOUTUBE_HOST_RE = /(youtube\.com|youtu\.be)/i;
   const OVERLAY_CLASS = "video-modal";
   const OPEN_CLASS = "is-open";
-  const DEFAULT_MODAL_TITLE = "Project Video";
+  const DEFAULT_MODAL_TITLE = TEXT.project_video;
   const VIDEO_TRIGGER_SELECTOR = ".projects a[href], a.teaching-video-link[href]";
 
   const escapeHtml = (value) =>
@@ -58,17 +65,17 @@
     overlay.setAttribute("aria-hidden", "true");
 
     overlay.innerHTML = `
-      <div class="video-modal__dialog" role="dialog" aria-modal="true" aria-label="Video preview">
+      <div class="video-modal__dialog" role="dialog" aria-modal="true" aria-label="${TEXT.video_preview}">
         <div class="video-modal__header">
           <span class="video-modal__title">${DEFAULT_MODAL_TITLE}</span>
-          <button type="button" class="video-modal__close" aria-label="Close video">&times;</button>
+          <button type="button" class="video-modal__close" aria-label="${TEXT.close_video}">&times;</button>
         </div>
         <div class="video-modal__frame-wrap">
-          <iframe class="video-modal__frame" title="Project video" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+          <iframe class="video-modal__frame" title="${TEXT.video_frame}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
         <div class="video-modal__footer">
           <div class="video-modal__meta"></div>
-          <a class="video-modal__open-link" target="_blank" rel="noopener noreferrer">Open in YouTube</a>
+          <a class="video-modal__open-link" target="_blank" rel="noopener noreferrer">${TEXT.open_in_youtube}</a>
         </div>
       </div>
     `;

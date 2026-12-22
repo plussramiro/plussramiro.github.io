@@ -1,9 +1,16 @@
 (function () {
+  // Interface text per language (content/_data/i18n.yml, key "viewer"), picked from <html lang>.
+  // Both languages are in this one file because pages under /es/ also load /assets/js/.
+  const TEXT_BY_LANG = {
+    "en": {"research_figure":"Research figure","teaching_figure":"Teaching figure","close_image":"Close image","previous_image":"Previous image","next_image":"Next image","watch_demo":"Watch demo","project_video":"Project Video","video_preview":"Video preview","close_video":"Close video","video_frame":"Project video","open_in_youtube":"Open in YouTube"},
+    "es": {"research_figure":"Figura de investigación","teaching_figure":"Figura de docencia","close_image":"Cerrar imagen","previous_image":"Imagen anterior","next_image":"Imagen siguiente","watch_demo":"Ver demo","project_video":"Video del proyecto","video_preview":"Vista previa del video","close_video":"Cerrar video","video_frame":"Video del proyecto","open_in_youtube":"Abrir en YouTube"},
+  };
+  const TEXT = TEXT_BY_LANG[document.documentElement.lang] || TEXT_BY_LANG["en"];
   const MODAL_CLASS = "research-image-modal";
   const OPEN_CLASS = "is-open";
   const BODY_OPEN_CLASS = "research-image-modal-open";
   const TARGET_SELECTOR = ".teaching-zoomable";
-  const FALLBACK_TITLE = "Teaching figure";
+  const FALLBACK_TITLE = TEXT.teaching_figure;
   const NAV_BUTTON_BASE_STYLE =
     "position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:2.2rem;height:2.2rem;border:1px solid var(--global-divider-color);border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;";
 
@@ -32,18 +39,18 @@
     overlay.setAttribute("aria-hidden", "true");
 
     overlay.innerHTML = `
-      <div class="research-image-modal__dialog" role="dialog" aria-modal="true" aria-label="Teaching figure">
-        <button type="button" class="research-image-modal__close" aria-label="Close image">&times;</button>
+      <div class="research-image-modal__dialog" role="dialog" aria-modal="true" aria-label="${TEXT.teaching_figure}">
+        <button type="button" class="research-image-modal__close" aria-label="${TEXT.close_image}">&times;</button>
         <button
           type="button"
           class="research-image-modal__nav research-image-modal__nav--prev"
-          aria-label="Previous image"
+          aria-label="${TEXT.previous_image}"
           style="${NAV_BUTTON_BASE_STYLE}left:.55rem;"
         >&#10094;</button>
         <button
           type="button"
           class="research-image-modal__nav research-image-modal__nav--next"
-          aria-label="Next image"
+          aria-label="${TEXT.next_image}"
           style="${NAV_BUTTON_BASE_STYLE}right:.55rem;"
         >&#10095;</button>
         <div class="research-image-modal__image-wrap">

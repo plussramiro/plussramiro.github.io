@@ -37,14 +37,7 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "dropdown-media",
-              title: "Media",
-              description: "",
-              section: "Dropdown",
-              handler: () => {
-                window.location.href = "/media/";
-              },
-            },{id: "dropdown-repositories",
+        },{id: "dropdown-repositories",
               title: "Repositories",
               description: "",
               section: "Dropdown",
@@ -57,6 +50,13 @@ ninja.data = [{
               section: "Dropdown",
               handler: () => {
                 window.location.href = "/teaching/";
+              },
+            },{id: "dropdown-media",
+              title: "Media",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/media/";
               },
             },{id: "dropdown-blog",
               title: "Blog",
