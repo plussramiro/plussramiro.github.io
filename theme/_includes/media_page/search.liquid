@@ -10,12 +10,16 @@
     const entries = Array.from(document.querySelectorAll('[data-media-search]'));
     const yearGroups = Array.from(document.querySelectorAll('.media-year-group'));
 
+    // Lowercase and drop accents, so "divulgacion" finds "divulgación"
+    const fold = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
     const applyFilter = () => {
       const query = (searchInput.value || '').toLowerCase().trim();
+      const foldedQuery = fold(query);
 
       entries.forEach((entry) => {
-        const target = (entry.getAttribute('data-media-search') || '').toLowerCase();
-        const matches = query === '' || target.includes(query);
+        const target = fold(entry.getAttribute('data-media-search') || '');
+        const matches = query === '' || target.includes(foldedQuery);
         entry.classList.toggle('unloaded', !matches);
       });
 
