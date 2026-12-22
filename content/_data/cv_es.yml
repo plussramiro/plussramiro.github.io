@@ -1,0 +1,479 @@
+# Spanish version of cv.yml, shown at /es/cv/ (content/_pages/cv.es.md sets cv_data: cv_es).
+# - Keep the section names (Education, Publications, ...) in English, as in cv.yml: the page
+#   uses them to order the sections. Their Spanish titles are in content/_data/i18n.yml (cv.sections).
+# - Dates are written as in cv.yml ("2023-07", "Present"); the page shows "Jul 2023", "Presente".
+# - Paper, poster and talk titles, journal names and international school names stay in English.
+cv:
+  name: Ramiro Plüss
+  label: Físico | Doctorando en Ingeniería
+  email: rpluss@itba.edu.ar
+  summary: >
+    Mi investigación se centra en la relación bidireccional entre la estructura de las redes, la dinámica neuronal y el comportamiento. Combino neurociencia computacional, modelos de redes y robótica bioinspirada para estudiar la propiocepción y el control corporizado. Construyo plataformas robóticas bioinspiradas que integran modelos de neurociencia computacional para investigar el control motor corporizado.
+
+  social_networks:
+    - network: GitHub
+      username: plussramiro
+    - network: LinkedIn
+      username: ramiropluss
+    - network: Google Scholar
+      username: vetLrfkAAAAJ
+
+  address:
+    city: Ciudad Autónoma de Buenos Aires (CABA)
+    region: Argentina
+
+  sections:
+    Education:
+      - institution: Instituto Tecnológico de Buenos Aires (ITBA)
+        location: CABA, Argentina
+        studyType: Doctorado en Ingeniería (en curso)
+        start_date: 2023-07
+        end_date: Present
+        highlights:
+          - "Tesis: “Modelos computacionales y robóticos de la propiocepción”."
+
+      - institution: Universidad Nacional de Rosario, Facultad de Ciencias Exactas, Ingeniería y Agrimensura (UNR-FCEIA)
+        location: Rosario, Argentina
+        studyType: Licenciatura en Física (carrera de 5 años)
+        start_date: 2016-02
+        end_date: 2023-03
+        highlights:
+          - "Tesina: “Dinámica y estructura en redes neuronales adaptativas”."
+          - "Tesina disponible en el [repositorio institucional de la UNR (RePHip)](https://hdl.handle.net/2133/30075)."
+
+    Experience:
+      - company: Instituto Tecnológico de Buenos Aires (ITBA)
+        position: Ayudante de cátedra, Robótica Bioinspirada
+        location: CABA, Argentina
+        start_date: 2024-09
+        end_date: Present
+
+      - company: Independiente
+        position: Profesor particular (Física, Matemática, Química)
+        summary: Para estudiantes secundarios y universitarios.
+        location: Rosario, Argentina
+        start_date: 2020
+        end_date: 2024
+
+    Industry Experience:
+      - company: Rosental Inversiones
+        position: Operador de mercado de capitales
+        location: Rosario, Argentina
+        start_date: 2022-10
+        end_date: 2022-12
+
+    Peer Review:
+      - position: Revisor
+        name: "<em>eLife</em> (Reviewed Preprints)"
+        start_date: 2026-12
+        end_date: 2026-12
+        summary: 1 manuscrito.
+
+    Awards:
+      - title: Beca Doctoral CONICET
+        start_date: 2023-04
+        end_date: Present
+        awarder: Consejo Nacional de Investigaciones Científicas y Técnicas (CONICET)
+        location: CABA, Argentina
+        summary: "Director: Pablo Martín Gleiser. Lugar de trabajo: ITBA Sede Rectorado, Iguazú 341, C1437 CABA, Argentina."
+
+      - title: Beca Manuel Belgrano
+        start_date: 2022-04
+        end_date: 2023-02
+        awarder: Programa de Becas Manuel Belgrano
+        location: Rosario, Argentina
+        summary: Beca vigente hasta febrero de 2023.
+
+    Publications:
+      - title: The Role of Connection Density in an Adaptive Network with Chaotic Units
+        releaseDate: 2026
+        publisher: Nonlinear Science, vol. 9, artículo 100215 (2026)
+        note: "Fecha del número: 15 de diciembre de 2026."
+        doi: 10.1016/j.nls.2026.100215
+        arxiv: 2505.11437v3
+        website: https://ri.itba.edu.ar/items/1194e285-a35c-4924-940e-2917bb4b6077
+        website_label: Repositorio ITBA
+        summary: Ramiro Plüss, Pablo Martín Gleiser.
+
+      - title: Hemispheric-Specific Coupling Improves Modeling of Functional Connectivity Using Wilson-Cowan Dynamics
+        releaseDate: 2026
+        publisher: En Computational Neuroscience (LAWCN 2025), A. Talevi y V. Rosa Cota (eds.), CCIS, vol. 2734, pp. 109–121, Springer, Cham (2026)
+        note: "arXiv:2506.22951 (disponible desde el 28 de junio de 2025)."
+        doi: 10.1007/978-3-032-14664-9_10
+        arxiv: 2506.22951v2
+        website: https://ri.itba.edu.ar/items/25f28a1a-fcca-4133-bf65-832ea5ab3c8c
+        website_label: Repositorio ITBA
+        summary: Ramiro Plüss, Hernán Villota, Patricio Orio.
+
+    Projects:
+      - name: Análisis comparativo de los circuitos motores de larvas y adultos de Drosophila
+        start_date: 2026-09
+        end_date: Present
+        location: ITBA / Universidad de Sussex
+        url: /projects/drosophila-motor-circuits/
+        summary: Análisis conectómico comparativo de los circuitos motores de larvas y adultos de Drosophila, que explora cómo su organización estructural se relaciona con la locomoción en las distintas etapas del desarrollo. Colaboración en curso con Jimena Berni, iniciada durante una estadía de investigación en su laboratorio de la Universidad de Sussex.
+
+      - name: "Modelado de cerebro completo con WC/DMF: acoplamiento hemisférico para SC-FC multiescala"
+        start_date: 2025-12
+        end_date: Present
+        location: CABA, Argentina
+        summary: Instituto Tecnológico de Buenos Aires (ITBA; Buenos Aires, Argentina), Institución Universitaria de Envigado (IUE; Envigado, Colombia) y Universidad de Valparaíso / Centro Interdisciplinario de Neurociencia de Valparaíso (UV/CINV; Valparaíso, Chile). Comparación entre acoplamiento global y acoplamiento específico por hemisferio en distintas escalas de parcelación y con distinta variabilidad de la conectividad estructural (SC).
+
+      - name: Plataformas robóticas de prueba
+        start_date: 2025-03
+        end_date: Present
+        location: CABA, Argentina
+        summary: "Desarrollo y ampliación de dos plataformas robóticas complementarias: un hexápodo para estudiar la locomoción corporizada basada en el conectoma de Drosophila, y una plataforma animatrónica con visión e interacción en lenguaje natural."
+
+      - name: Proyecto de vinculación UNR-CRH (IFIR, UNR-CONICET)
+        start_date: 2021-08
+        end_date: 2022-10
+        location: Rosario, Argentina
+        summary: Proyecto conjunto con el Centro Regional de Hemoterapia de Rosario (CRH) y el Instituto de Física de Rosario (IFIR, UNR-CONICET), dirigido por [Mariel Elisa Galassi](https://scholar.google.com/citations?user=TxZLOrsAAAAJ&hl=es). Estudio experimental de hemorreología de glóbulos rojos humanos irradiados con radiación gamma, mediante difractometría láser (reómetro eritrocitario), para estimar parámetros viscoelásticos y de membrana.
+
+    Research Visits:
+      - company: Brighton and Sussex Medical School, Universidad de Sussex
+        position: Investigador visitante
+        location: Brighton, Reino Unido
+        start_date: 2026-09
+        end_date: 2026-09
+        summary: "En el laboratorio de Jimena Berni. Análisis comparativo de los circuitos motores de larvas y adultos de Drosophila, con foco en cómo cambia la organización de los circuitos locomotores a lo largo del desarrollo."
+
+    Invited Talks:
+      - position: Expositor Young Scholar
+        name: LAWCN 2025, Universidad Nacional de La Plata
+        location: La Plata, Argentina
+        start_date: 2025-11
+        end_date: 2025-11
+        summary: '"Hemispheric-Specific Coupling Improves Modeling of Functional Connectivity Using Wilson-Cowan Dynamics."'
+
+      - position: Expositor invitado
+        name: Congreso Internacional INNOVA GISS 2025, Institución Universitaria de Envigado
+        location: Envigado, Colombia
+        start_date: 2025-08
+        end_date: 2025-08
+        summary: '"Why Complex Networks?"'
+
+    Poster Presentations:
+      - position: From Neural Structure to Dynamics and Embodied Motor Control
+        name: Workshop on Interdisciplinary and Complex Systems 2026, FCEN–Universidad de Buenos Aires (UBA) y Universidad de San Andrés (UdeSA)
+        location: Buenos Aires, Argentina
+        start_date: 2026-10
+        end_date: 2026-10
+        summary: Ramiro Plüss.
+
+      - position: From Neural Structure to Dynamics and Embodied Motor Control
+        name: Open Software Summer School 2026, University College London (UCL)
+        location: Londres, Reino Unido
+        start_date: 2026-08
+        end_date: 2026-08
+        summary: Ramiro Plüss.
+
+      - position: Hemispheric-Specific Coupling Improves Modeling of Functional Connectivity Using Wilson-Cowan Dynamics
+        name: V Latin American Workshop on Computational Neuroscience (LAWCN 2025), Universidad Nacional de La Plata (UNLP)
+        location: La Plata, Argentina
+        start_date: 2025-11
+        end_date: 2025-11
+        summary: Ramiro Plüss, Hernán Villota, Patricio Orio.
+
+      - position: Modeling Functional Connectivity Alterations in Schizophrenia Patients from the Structural Connectome
+        name: XIV Congreso Nacional y XV Seminario Internacional de Neurociencias (COLNE)
+        location: Bogotá, Colombia
+        start_date: 2025-04
+        end_date: 2025-04
+        summary: Ramiro Plüss, Hernán Villota, Tomás Bosch, Patricio Orio.
+
+      - position: Phase Transition in an Adaptive Network with Chaotic Units
+        name: School on the Origins of Life, Behavior and Cognition, Abdus Salam International Centre for Theoretical Physics - South American Institute for Fundamental Research (ICTP-SAIFR)
+        location: São Paulo, Brasil
+        start_date: 2025-03
+        end_date: 2025-03
+        summary: Ramiro Plüss, Pablo Martín Gleiser.
+
+      - position: Phase Transition in an Adaptive Network with Chaotic Units
+        name: School on Synchronization, from Collective Motion to Brain Dynamics, Abdus Salam International Centre for Theoretical Physics - South American Institute for Fundamental Research (ICTP-SAIFR)
+        location: São Paulo, Brasil
+        start_date: 2025-02
+        end_date: 2025-02
+        summary: Ramiro Plüss, Pablo Martín Gleiser.
+
+      - position: Phase Transition in an Adaptive Network with Chaotic Units
+        name: IRCN/Chen Institute Joint Course on Neuro-inspired Computation, International Research Center for Neurointelligence, Universidad de Tokio (IRCN - UT)
+        location: Tokio, Japón
+        start_date: 2024-07
+        end_date: 2024-07
+        summary: Ramiro Plüss, Pablo Martín Gleiser.
+
+      - position: Phase Transition in an Adaptive Network with Chaotic Units
+        name: 108.ª Reunión de la Asociación Física Argentina (RAFA 108)
+        location: Bahía Blanca, Argentina
+        start_date: 2023-09
+        end_date: 2023-09
+        summary: Ramiro Plüss, Pablo Martín Gleiser.
+
+      - position: Phase Transition in an Adaptive Network with Chaotic Units
+        name: Jornadas de Ciencia, Tecnología e Innovación
+        location: Rosario, Argentina
+        start_date: 2022-10
+        end_date: 2022-10
+        summary: Ramiro Plüss, Pablo Martín Gleiser.
+
+      - position: Preliminary Study of the Viscoelastic Properties of Red Blood Cells Irradiated with Gamma Radiation Using a Rheometer
+        name: Jornadas de Ciencia, Tecnología e Innovación
+        location: Rosario, Argentina
+        start_date: 2022-10
+        end_date: 2022-10
+        summary: Florencia Gómez Fava, Ramiro Plüss, Sabrina Porini, Horacio V. Castellini, Analía I. Alet, Liliana Di Tulio, Andrea Acosta, Néstor Manzelli, Ariel Aresi, Mariel Galassi, Bibiana D. Riquelme.
+
+      - position: Phase Transition in an Adaptive Network with Chaotic Units
+        name: 107.ª Reunión de la Asociación Física Argentina (RAFA 107)
+        location: Bariloche, Argentina
+        start_date: 2022-09
+        end_date: 2022-09
+        summary: Ramiro Plüss, Pablo Martín Gleiser.
+
+      - position: Preliminary Study of the Viscoelastic Properties of Red Blood Cells Irradiated with Gamma Radiation Using a Rheometer
+        name: 107.ª Reunión de la Asociación Física Argentina (RAFA 107)
+        location: Bariloche, Argentina
+        start_date: 2022-09
+        end_date: 2022-09
+        summary: Florencia Gómez Fava, Ramiro Plüss, Sabrina Porini, Horacio V. Castellini, Analía I. Alet, Liliana Di Tulio, Andrea Acosta, Néstor Manzelli, Ariel Aresi, Mariel Galassi, Bibiana D. Riquelme.
+
+    Competitive Grants, Fellowships & Travel Awards:
+      - title: The Company of Biologists Travelling Fellowship
+        url: https://www.biologists.com/grants/travelling-fellowships/
+        date: 2026-09
+        summary: Beca competitiva de viaje para investigación, otorgada a través de la revista Development de The Company of Biologists, para una estadía de investigación colaborativa en el grupo de Jimena Berni en la Brighton and Sussex Medical School (Reino Unido).
+        location: Brighton, Reino Unido
+
+      - title: Open Software Summer School (OSSS)
+        awarder: University College London
+        location: Londres, Reino Unido
+        date: 2026-08
+        summary: Seleccionado como participante, con apoyo para viaje y alojamiento.
+        url: https://neuroinformatics.dev/open-software-summer-school/index.html
+
+      - title: Konstanz School of Collective Behaviour (KSCB)
+        awarder: Universidad de Konstanz
+        location: Konstanz, Alemania
+        start_date: 2026-07
+        end_date: 2026-08
+        summary: Seleccionado como participante, con apoyo para viaje y alojamiento.
+        url: https://www.exc.uni-konstanz.de/kscb/
+
+      - title: School on the Origins of Life, Behavior and Cognition
+        awarder: ICTP-SAIFR
+        location: São Paulo, Brasil
+        date: 2025-03
+        summary: Seleccionado como participante, con apoyo para viaje y alojamiento.
+        url: "https://www.ictp-saifr.org/solbc2025/"
+
+      - title: "School on Synchronization: from collective motion to brain dynamics"
+        awarder: ICTP-SAIFR
+        location: São Paulo, Brasil
+        date: 2025-02
+        summary: Seleccionado como participante, con apoyo para viaje y alojamiento.
+        url: "https://www.ictp-saifr.org/sscmbd2025/"
+
+      - title: Latin American Summer School of Computational Neuroscience
+        awarder: Universidad de Valparaíso
+        location: Valparaíso, Chile
+        date: 2025-01
+        summary: Seleccionado como participante, con apoyo para viaje y alojamiento.
+        url: "https://2025.laconeu.cl/"
+
+      - title: IRCN/Chen Institute Joint Course on Neuro-inspired Computation
+        awarder: Universidad de Tokio
+        location: Tokio, Japón
+        date: 2024-07
+        summary: Seleccionado como participante, con apoyo para viaje y alojamiento.
+        url: "https://ircn.jp/en/events/07_ircncourse2024"
+
+      - title: Latin American School of Computational Neuroscience
+        awarder: Universidad de São Paulo
+        location: São Paulo, Brasil
+        date: 2024-01
+        summary: Seleccionado como participante, con apoyo para alojamiento.
+        url: "https://sisne.org/en/previous-editions-of-lascon/#:~:text=LASCON%20IX"
+
+    Certificates:
+      - name: "NeuroIA: Neurociencia Computacional e Inteligencia Artificial"
+        issuer: Instituto Tecnológico de Buenos Aires (ITBA)
+        location: CABA, Argentina
+        date: 2026-11
+
+      - name: Taller de ROS 2
+        issuer: Jornadas Argentinas de Robótica (JAR)
+        issuer_url: https://www.jar.net.ar/index.html
+        location: Rosario, Argentina
+        date: 2026-11
+        url: https://www.jar.net.ar/taller-ros.html
+
+      - name: Open Software Summer School (OSSS)
+        issuer: Neuroinformatics Unit
+        location: Londres, Reino Unido
+        date: 2026-08
+        url: https://neuroinformatics.dev/open-software-summer-school/index.html
+
+      - name: Konstanz School of Collective Behaviour (KSCB)
+        issuer: Universidad de Konstanz
+        location: Konstanz, Alemania
+        start_date: 2026-07
+        end_date: 2026-08
+        url: https://www.exc.uni-konstanz.de/kscb/
+
+      - name: Escuela de Primavera de Deep Learning
+        issuer: Universidad de Buenos Aires (UBA)
+        location: CABA, Argentina
+        date: 2025-10
+        url: https://primavera-dl.github.io
+
+      - name: School on the Origins of Life, Behavior and Cognition
+        issuer: Abdus Salam International Centre for Theoretical Physics - South American Institute for Fundamental Research (ICTP - SAIFR)
+        location: São Paulo, Brasil
+        date: 2025-03
+        url: "https://www.ictp-saifr.org/solbc2025/"
+
+      - name: School on Synchronization, from Collective Motion to Brain Dynamics
+        issuer: Abdus Salam International Centre for Theoretical Physics - South American Institute for Fundamental Research (ICTP - SAIFR)
+        location: São Paulo, Brasil
+        date: 2025-02
+        url: "https://www.ictp-saifr.org/sscmbd2025/"
+
+      - name: Latin American Summer School of Computational Neuroscience (LACONEU VII)
+        issuer: Universidad de Valparaíso (UV)
+        location: Valparaíso, Chile
+        date: 2025-01
+        url: "https://2025.laconeu.cl/"
+
+      - name: Sistemas de Inteligencia Artificial
+        issuer: Instituto Tecnológico de Buenos Aires (ITBA)
+        location: CABA, Argentina
+        start_date: 2024-08
+        end_date: 2024-11
+
+      - name: Redes Complejas
+        issuer: Instituto Tecnológico de Buenos Aires (ITBA)
+        location: CABA, Argentina
+        start_date: 2024-08
+        end_date: 2024-11
+
+      - name: Modeling and Analysis of Complex Systems
+        issuer: Universidad de Buenos Aires (UBA)
+        location: CABA, Argentina
+        date: 2024-07
+        url: https://eci.dc.uba.ar/cursos-eci/t2-modeling-and-analysis-of-complex-systems/
+
+      - name: IRCN/Chen Institute Joint Course on Neuro-inspired Computation
+        issuer: International Research Center for Neurointelligence, Universidad de Tokio (IRCN - UT)
+        location: Tokio, Japón
+        date: 2024-07
+        url: "https://ircn.jp/en/events/07_ircncourse2024"
+
+      - name: Neurociencia y Desarrollo Productivo
+        issuer: Instituto Tecnológico de Buenos Aires (ITBA)
+        location: CABA, Argentina
+        start_date: 2024-03
+        end_date: 2024-06
+
+      - name: Latin American School of Computational Neuroscience (LASCON IX)
+        issuer: NeuroMat, Instituto de Matemática y Estadística, Universidad de São Paulo (USP)
+        location: São Paulo, Brasil
+        date: 2024-01
+        url: "https://sisne.org/en/previous-editions-of-lascon/#:~:text=LASCON%20IX"
+
+      - name: Robótica Bioinspirada
+        issuer: Instituto Tecnológico de Buenos Aires (ITBA)
+        location: CABA, Argentina
+        start_date: 2023-08
+        end_date: 2023-12
+
+      - name: Curso de Radionucleidos y Aplicaciones
+        issuer: Universidad Nacional de Rosario (UNR)
+        location: Rosario, Argentina
+        start_date: 2020-10
+        end_date: 2020-11
+
+      - name: Introducción a la Física Médica y Biomédica
+        issuer: Universidad Nacional de Rosario (UNR)
+        location: Rosario, Argentina
+        start_date: 2019-10
+        end_date: 2019-12
+    Skills:
+      - name: Programación
+        keywords:
+          - Python
+          - Fortran
+          - Arduino (C/C++ para microcontroladores)
+
+      - name: Software y paquetes
+        keywords:
+          - LaTeX
+          - NumPy
+          - SciPy
+          - Numba
+          - NetworkX
+          - Matplotlib
+          - Git
+
+      - name: Hardware
+        keywords:
+          - Sistemas basados en Arduino
+          - Raspberry Pi
+          - Prototipado y electrónica
+
+    Languages:
+      - name: Español
+        summary: Nativo
+
+      - name: Inglés
+        summary: B2 (nivel profesional)
+
+    Volunteer:
+      - company: ITBA Future Day
+        position: Presentación de la materia Robótica Bioinspirada a futuros estudiantes
+        start_date: 2026-06
+        end_date: 2026-06
+        url: "https://www.itba.edu.ar/itba-future-day-2026/"
+        location: CABA, Argentina
+
+      - company: MiniLabs ITBA
+        position: Demostraciones de robótica bioinspirada para estudiantes secundarios interesados en el ITBA
+        url: https://www.itba.edu.ar/mini-labs-itba/
+        location: CABA, Argentina
+        start_date: 2026-02
+        end_date: 2026-02
+
+      - company: Actividad de divulgación con el Goethe Schule
+        position: Demostraciones de robótica para estudiantes secundarios de visita
+        url: https://goethe.edu.ar/2023/04/primer-encuentro-con-el-itba/
+        location: CABA, Argentina
+        start_date: 2025-11
+        end_date: 2025-11
+
+      - company: Encuentro de agradecimiento a donantes
+        position: Demostraciones de robótica bioinspirada para donantes institucionales
+        location: CABA, Argentina
+        start_date: 2025-11
+        end_date: 2025-11
+        url: "/media/#donor-appreciation-2025"
+
+      - company: ITBA Future Day
+        position: Presentación de la materia Robótica Bioinspirada a futuros estudiantes
+        url: https://www.itba.edu.ar/itba-future-day-la-vocacion-en-movimiento/
+        location: CABA, Argentina
+        start_date: 2025-06
+        end_date: 2025-06
+
+      - company: OATec
+        position: Apoyo en el evento y divulgación STEM durante la Olimpíada Argentina de Tecnología
+        url: https://www.oatec.org.ar/
+        location: CABA, Argentina
+        start_date: 2023-10
+        end_date: 2023-10
+
+      - company: Proyecto de divulgación científica
+        position: Fotógrafo, Centro Atómico Bariloche, Comisión Nacional de Energía Atómica (CAB - CNEA)
+        location: Bariloche, Argentina
+        start_date: 2022-09
+        end_date: 2022-09

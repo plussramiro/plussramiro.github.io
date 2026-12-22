@@ -31,7 +31,7 @@
     {% if entry.website %}
       {% assign website_url = entry.website %}
     {% endif %}
-    {% assign website_label = entry.website_label | default: 'Repository' %}
+    {% assign cv_text = site.data.i18n[site.active_lang].cv %}{% assign website_label = entry.website_label | default: cv_text.repository %}
 
     <li class="list-group-item">
       <div class="row">
@@ -87,7 +87,7 @@
                 {% endif %}
                 {% if generic_url != '' %}
                   {% if has_link %} | {% endif %}
-                  <a href="{{ generic_url }}" target="_blank" rel="noopener noreferrer">Link</a>
+                  <a href="{{ generic_url }}" target="_blank" rel="noopener noreferrer">{{ cv_text.link }}</a>
                   {% assign has_link = true %}
                 {% endif %}
                 {% if website_url != '' %}
@@ -130,7 +130,7 @@
                 {% endif %}
                 {% if generic_url != '' %}
                   {% if has_link %} | {% endif %}
-                  <a href="{{ generic_url }}" target="_blank" rel="noopener noreferrer">Link</a>
+                  <a href="{{ generic_url }}" target="_blank" rel="noopener noreferrer">{{ cv_text.link }}</a>
                   {% assign has_link = true %}
                 {% endif %}
                 {% if website_url != '' %}

@@ -62,6 +62,37 @@ en:
     close_video: Close video
     video_frame: Project video
     open_in_youtube: Open in YouTube
+  # CV page (theme/_layouts/cv.liquid, its side menu in default.liquid, theme/_includes/cv/).
+  # The CV entries are in content/_data/cv.yml (English) and cv_es.yml (Spanish).
+  cv:
+    download_pdf: Download PDF
+    present: Present # shown for end_date: Present
+    months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+    link: Link
+    repository: Repository # label of an entry's website link when it has no website_label
+    name: Name
+    label: Professional Title
+    email: Email
+    phone: Phone
+    location: Location
+    website: Website
+    sections: # section titles, keyed by the section's anchor (#education, ...)
+      contact-information: Contact Information
+      professional-summary: About Me
+      education: Education
+      publications: Publications and Preprints
+      projects: Research Projects
+      research-visits: Research Visits
+      invited-talks: Invited Talks
+      poster-presentations: Poster Presentations in Conferences and International Schools
+      peer-review: Peer Review
+      scholarships: Scholarships
+      grants-fellowships-travel-awards: "Competitive Grants, Fellowships & Travel Awards"
+      certificates: "Relevant Schools & Advanced Courses"
+      experience: Teaching Experience
+      skills: "Technical Skills & Languages"
+      volunteer: Volunteering
+      industry-experience: Industry Experience
 
 es:
   lang_name: Español
@@ -137,6 +168,35 @@ es:
     close_video: Cerrar video
     video_frame: Video del proyecto
     open_in_youtube: Abrir en YouTube
+  cv:
+    download_pdf: Descargar PDF
+    present: Presente # "Actualidad" does not fit the date column on phones
+    months: [Ene, Feb, Mar, Abr, May, Jun, Jul, Ago, Sep, Oct, Nov, Dic]
+    link: Enlace
+    repository: Repositorio
+    name: Nombre
+    label: Título profesional
+    email: Correo electrónico
+    phone: Teléfono
+    location: Ubicación
+    website: Sitio web
+    sections:
+      contact-information: Información de contacto
+      professional-summary: Sobre mí
+      education: Formación académica
+      publications: Publicaciones y preprints
+      projects: Proyectos de investigación
+      research-visits: Estadías de investigación
+      invited-talks: Charlas invitadas
+      poster-presentations: Pósteres en congresos y escuelas internacionales
+      peer-review: Revisión por pares
+      scholarships: Becas
+      grants-fellowships-travel-awards: Ayudas competitivas para viajes y estadías
+      certificates: Escuelas y cursos avanzados
+      experience: Experiencia docente
+      skills: Habilidades técnicas e idiomas
+      volunteer: Voluntariado
+      industry-experience: Experiencia en el sector privado
   nav:
     /projects/: Proyectos
     /publications/: Publicaciones
