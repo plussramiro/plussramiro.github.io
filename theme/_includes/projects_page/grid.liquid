@@ -1,0 +1,236 @@
+{%- comment -%} Projects grid, shared by projects.md and projects.es.md. Interface text: content/_data/i18n.yml {%- endcomment -%}
+{%- assign t = site.data.i18n[site.active_lang] -%}
+<div class="projects">
+{% if site.enable_project_categories and page.display_categories %}
+  <!-- Display categorized projects -->
+  {% for category in page.display_categories %}
+  {% assign category_slug = category | slugify %}
+  <a id="{{ category_slug }}" href=".#{{ category_slug }}">
+    <h1 class="post-title category">{{ t.project_categories[category] | default: category }}</h1>
+  </a>
+  {% assign categorized_projects = site.projects | where: "category", category %}
+  {% assign sorted_projects = categorized_projects | sort: "importance" %}
+
+{% if category == "Robotics Prototypes & Evolution" %}
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">
+    {% assign robotics_groups = sorted_projects | map: "robotics_group" | uniq %}
+    {% for group_key in robotics_groups %}
+      {% if group_key %}
+        {% assign group_items = sorted_projects | where: "robotics_group", group_key | sort: "importance" %}
+        {% assign group_lead = group_items | first %}
+        {% assign carousel_id = "robotics-carousel-" | append: forloop.index %}
+        <div class="col">
+          <div class="card h-100 hoverable robotics-group-card">
+            <div id="{{ carousel_id }}" class="carousel slide carousel-fade" data-ride="carousel" data-interval="false">
+              <div class="carousel-inner">
+                {% for project in group_items %}
+                  {% if project.redirect %}
+                    {% assign project_href = project.redirect %}
+                  {% else %}
+                    {% assign project_href = project.url | relative_url %}
+                  {% endif %}
+                  <div class="carousel-item{% if forloop.first %} active{% endif %}">
+                    {%
+                      include figure.liquid
+                      loading="lazy"
+                      path=project.img
+                      sizes = "380px"
+                      alt=project.title
+                      class="card-img-top"
+                    %}
+                    <div class="robotics-slide-overlay">
+                      <p class="robotics-slide-title">{{ project.video_title | default: project.title }}</p>
+                      <a
+                        class="robotics-video-link"
+                        href="{{ project_href }}"
+                        data-project-category="{{ project.category | default: '' | slugify }}"
+                        data-project-title="{{ project.title | escape }}"
+                        data-video-title="{{ project.video_title | default: project.title | escape }}"
+                        data-video-caption="{{ project.video_caption | default: '' | escape }}"
+                        data-video-source-label="{{ project.video_source_label | default: '' | escape }}"
+                        data-video-source-url="{{ project.video_source_url | default: '' | escape }}"
+                        data-zoom-image="{{ project.zoom_img | default: '' | escape }}"
+                      >
+                        <span class="robotics-video-link__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                        <span class="robotics-video-link__text">{{ t.watch_demo }}</span>
+                      </a>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+              {% if group_items.size > 1 %}
+                <a class="carousel-control-prev" href="#{{ carousel_id }}" role="button" data-slide="prev" aria-label="{{ t.slide_prev }}">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </a>
+                <a class="carousel-control-next" href="#{{ carousel_id }}" role="button" data-slide="next" aria-label="{{ t.slide_next }}">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </a>
+                <ol class="carousel-indicators">
+                  {% for project in group_items %}
+                    <li
+                      data-target="#{{ carousel_id }}"
+                      data-slide-to="{{ forloop.index0 }}"
+                      {% if forloop.first %}class="active"{% endif %}
+                      aria-label="{{ t.slide_n }} {{ forloop.index }}"
+                    ></li>
+                  {% endfor %}
+                </ol>
+              {% endif %}
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">{{ group_lead.robotics_group_title | default: group_lead.title }}</h2>
+              <p class="card-text">{{ group_lead.robotics_group_description | default: group_lead.description }}</p>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% else %}
+    <!-- Generate cards for each project -->
+    {% if page.horizontal %}
+    <div class="container">
+      <div class="row row-cols-1 row-cols-md-2">
+      {% for project in sorted_projects %}
+        {% include projects_horizontal.liquid %}
+      {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4">
+      {% for project in sorted_projects %}
+        {% include projects.liquid %}
+        {% if project.new_row_after and forloop.last == false %}
+    </div>
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4">
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endif %}
+
+{% endfor %}
+
+{% else %}
+
+<!-- Display projects without categories -->
+
+{% assign sorted_projects = site.projects | sort: "importance" %}
+
+  <!-- Generate cards for each project -->
+
+{% if page.horizontal %}
+
+  <div class="container">
+    <div class="row row-cols-1 row-cols-md-2">
+    {% for project in sorted_projects %}
+      {% include projects_horizontal.liquid %}
+    {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4">
+    {% for project in sorted_projects %}
+      {% include projects.liquid %}
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endif %}
+</div>
+
+<script defer src="{{ '/assets/js/projects-video-modal.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/research-image-modal.js' | relative_url | bust_file_cache }}"></script>
+<script>
+  (function () {
+    var SWIPE_THRESHOLD = 40;
+
+    function moveCarousel(carousel, direction) {
+      if (!carousel) return;
+      if (window.jQuery) {
+        window.jQuery(carousel).carousel(direction);
+      }
+    }
+
+    function enableTouchSwipe(carousel) {
+      if (!carousel) return;
+
+      var startX = 0;
+      var startY = 0;
+      var tracking = false;
+
+      carousel.addEventListener(
+        "touchstart",
+        function (event) {
+          if (!event.touches || event.touches.length !== 1) return;
+          if (event.target && event.target.closest("a, button")) return;
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+          tracking = true;
+        },
+        { passive: true }
+      );
+
+      carousel.addEventListener(
+        "touchend",
+        function (event) {
+          if (!tracking || !event.changedTouches || event.changedTouches.length !== 1) return;
+          tracking = false;
+
+          var endX = event.changedTouches[0].clientX;
+          var endY = event.changedTouches[0].clientY;
+          var deltaX = endX - startX;
+          var deltaY = endY - startY;
+
+          if (Math.abs(deltaX) < SWIPE_THRESHOLD) return;
+          if (Math.abs(deltaY) > Math.abs(deltaX)) return;
+
+          moveCarousel(carousel, deltaX < 0 ? "next" : "prev");
+        },
+        { passive: true }
+      );
+    }
+
+    function getRenderedHeight(img) {
+      if (!img) return 0;
+      if (img.complete && img.naturalWidth > 0) {
+        return Math.round(img.getBoundingClientRect().height);
+      }
+      return 0;
+    }
+
+    function setCarouselHeight(carousel, img) {
+      var inner = carousel.querySelector(".carousel-inner");
+      if (!inner) return;
+      inner.style.removeProperty("height");
+    }
+
+    function initRoboticsCarousel(carousel) {
+      setCarouselHeight(carousel);
+      enableTouchSwipe(carousel);
+
+      if (window.jQuery) {
+        var $carousel = window.jQuery(carousel);
+        $carousel.on("slide.bs.carousel", function (event) {
+          if (event.relatedTarget) {
+            setCarouselHeight(carousel, event.relatedTarget.querySelector("img"));
+          }
+        });
+        $carousel.on("slid.bs.carousel", function () {
+          setCarouselHeight(carousel);
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var carousels = document.querySelectorAll(".robotics-group-card .carousel");
+      carousels.forEach(initRoboticsCarousel);
+
+      window.addEventListener("resize", function () {
+        carousels.forEach(function (carousel) {
+          setCarouselHeight(carousel);
+        });
+      });
+    });
+  })();
+</script>

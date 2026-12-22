@@ -1,5 +1,5 @@
 <div class="col">
-  {% if project.redirect %}
+  {% assign t = site.data.i18n[site.active_lang] %}{% if project.redirect %}
     {% assign project_href = project.redirect %}
   {% else %}
     {% assign project_href = project.url | relative_url %}
@@ -21,7 +21,7 @@
           loading="lazy"
           path=project.img
           sizes = "250px"
-          alt="project thumbnail"
+          alt=t.project_thumbnail
           class="card-img-top"
         %}
       {% endif %}
@@ -31,11 +31,11 @@
         <div class="row ml-1 mr-1 p-0">
           {% if project.github %}
             <div class="github-icon">
-              <div class="icon" data-toggle="tooltip" title="Code Repository">
+              <div class="icon" data-toggle="tooltip" title="{{ t.code_repository }}">
                 <a href="{{ project.github }}"><i class="fa-brands fa-github gh-icon"></i></a>
               </div>
               {% if project.github_stars %}
-                <span class="stars" data-toggle="tooltip" title="GitHub Stars">
+                <span class="stars" data-toggle="tooltip" title="{{ t.github_stars }}">
                   <i class="fa-solid fa-star"></i>
                   <span id="{{ project.github_stars }}-stars"></span>
                 </span>

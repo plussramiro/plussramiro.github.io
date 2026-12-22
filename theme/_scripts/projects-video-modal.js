@@ -2,10 +2,18 @@
 permalink: /assets/js/projects-video-modal.js
 ---
 (function () {
+  // Interface text per language (content/_data/i18n.yml, key "viewer"), picked from <html lang>.
+  // Both languages are in this one file because pages under /es/ also load /assets/js/.
+  const TEXT_BY_LANG = {
+  {%- for lang in site.languages %}
+    {{ lang | jsonify }}: {{ site.data.i18n[lang].viewer | jsonify }},
+  {%- endfor %}
+  };
+  const TEXT = TEXT_BY_LANG[document.documentElement.lang] || TEXT_BY_LANG[{{ site.default_lang | jsonify }}];
   const YOUTUBE_HOST_RE = /(youtube\.com|youtu\.be)/i;
   const OVERLAY_CLASS = "video-modal";
   const OPEN_CLASS = "is-open";
-  const DEFAULT_MODAL_TITLE = "Project Video";
+  const DEFAULT_MODAL_TITLE = TEXT.project_video;
   const VIDEO_TRIGGER_SELECTOR = ".projects a[href], a.teaching-video-link[href]";
 
   const escapeHtml = (value) =>
@@ -61,17 +69,17 @@ permalink: /assets/js/projects-video-modal.js
     overlay.setAttribute("aria-hidden", "true");
 
     overlay.innerHTML = `
-      <div class="video-modal__dialog" role="dialog" aria-modal="true" aria-label="Video preview">
+      <div class="video-modal__dialog" role="dialog" aria-modal="true" aria-label="${TEXT.video_preview}">
         <div class="video-modal__header">
           <span class="video-modal__title">${DEFAULT_MODAL_TITLE}</span>
-          <button type="button" class="video-modal__close" aria-label="Close video">&times;</button>
+          <button type="button" class="video-modal__close" aria-label="${TEXT.close_video}">&times;</button>
         </div>
         <div class="video-modal__frame-wrap">
-          <iframe class="video-modal__frame" title="Project video" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+          <iframe class="video-modal__frame" title="${TEXT.video_frame}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
         <div class="video-modal__footer">
           <div class="video-modal__meta"></div>
-          <a class="video-modal__open-link" target="_blank" rel="noopener noreferrer">Open in YouTube</a>
+          <a class="video-modal__open-link" target="_blank" rel="noopener noreferrer">${TEXT.open_in_youtube}</a>
         </div>
       </div>
     `;

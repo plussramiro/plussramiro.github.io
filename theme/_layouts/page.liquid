@@ -1,10 +1,10 @@
 ---
 layout: default
 ---
-{% if page._styles %}
+{% assign t = site.data.i18n[site.active_lang] %}{% if page._styles or page.styles_include %}
   <!-- Page/Post style -->
   <style type="text/css">
-    {{ page._styles }}
+    {% if page.styles_include %}{% include {{ page.styles_include }} %}{% else %}{{ page._styles }}{% endif %}
   </style>
 {% endif %}
 
@@ -26,7 +26,7 @@ layout: default
     <p class="post-description">{{ page.description }}</p>
     {% if page.collection == 'projects' %}
       <p class="project-back-link mb-2">
-        <a href="{{ '/projects/' | relative_url }}" aria-label="Back to Projects">&larr; Back to Projects</a>
+        <a href="{{ '/projects/' | relative_url }}" aria-label="{{ t.back_to_projects }}">&larr; {{ t.back_to_projects }}</a>
       </p>
     {% endif %}
   </header>
@@ -40,7 +40,7 @@ layout: default
         style="display: block; cursor: zoom-in; text-decoration: none;"
         data-image-zoomable
         data-image-title="{{ page.title | escape }}"
-        aria-label="Open project figure"
+        aria-label="{{ t.open_project_figure }}"
       >
         {% include figure.liquid loading="eager" path=project_hero_img alt=page.title class="project-hero__image" %}
       </a>
@@ -49,7 +49,7 @@ layout: default
 
   {% if page.collection == 'projects' and page.figure_captions %}
     <div class="project-figure-captions">
-      <p class="project-figure-captions__title">Figure captions:</p>
+      <p class="project-figure-captions__title">{{ t.figure_captions }}</p>
       <ul>
         {% for caption in page.figure_captions %}
           <li>{{ caption }}</li>
@@ -63,7 +63,7 @@ layout: default
   </article>
 
   {% if page.related_publications %}
-    <h2>References</h2>
+    <h2>{{ t.references }}</h2>
     <div class="publications">
       {% bibliography --cited_in_order %}
     </div>

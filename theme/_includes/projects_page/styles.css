@@ -1,0 +1,334 @@
+.projects-intro {
+  margin-bottom: 0.5rem;
+}
+.projects-intro::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.post-header__photo {
+  cursor: zoom-in;
+  float: right;
+  width: 240px;
+  max-width: 35%;
+  margin: 0.4rem 0 0 2rem;
+}
+@media (max-width: 767.98px) {
+  .post-header__photo {
+    display: none;
+  }
+}
+@media (min-width: 1200px) {
+  .container.mt-5[role='main'] {
+    max-width: 1280px;
+  }
+
+  .robotics-group-card .carousel-inner {
+    height: 410px;
+  }
+
+  .robotics-group-card .carousel-item {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .robotics-group-card .card-img-top {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .robotics-group-card .card-img-top[src*="hexapod1.jpg"] {
+    object-position: center 34%;
+  }
+}
+
+.robotics-group-card .carousel-item {
+  position: relative;
+  aspect-ratio: 835 / 1043;
+}
+
+.robotics-group-card .carousel-inner {
+  background-color: rgba(0, 0, 0, 0.28);
+  transition: height 260ms ease;
+}
+
+.robotics-group-card .card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background-color: #111;
+}
+
+.projects a[data-project-category="research"] .card-img-top,
+.projects a[data-project-category="research-reference-figures"] .card-img-top {
+  height: 200px !important;
+  object-fit: contain;
+  object-position: center;
+  background-color: #fff;
+}
+
+.projects a#research-reference-figures .category,
+.projects a#robotics-prototypes-evolution .category {
+  text-align: left;
+}
+
+.robotics-group-card.carousel-fade .carousel-item {
+  transition: opacity 280ms ease-in-out;
+}
+
+.robotics-slide-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.6rem 0.7rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.robotics-slide-title {
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  max-width: 74%;
+}
+
+/* Video link: play icon in a circle + small-caps label, no button box */
+.robotics-video-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.robotics-video-link span,
+.robotics-video-link i {
+  color: #fff;
+}
+
+.robotics-video-link__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  font-size: 0.58rem;
+  padding-left: 2px; /* optical centering of the triangle */
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.robotics-video-link:hover,
+.robotics-video-link:focus {
+  color: #fff;
+  text-decoration: none;
+}
+
+.robotics-video-link:hover .robotics-video-link__icon,
+.robotics-video-link:focus .robotics-video-link__icon {
+  background-color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+}
+
+.robotics-video-link:hover .robotics-video-link__text,
+.robotics-video-link:focus .robotics-video-link__text {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.robotics-group-card .carousel-control-prev,
+.robotics-group-card .carousel-control-next {
+  width: 11%;
+}
+
+/* Slide dots at the top of the image, clear of the caption and play link */
+.robotics-group-card .carousel-indicators {
+  top: 0.6rem;
+  bottom: auto;
+  margin-bottom: 0;
+}
+
+.robotics-group-card .carousel-indicators li {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.research-image-modal__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0.9rem 0.9rem;
+}
+
+.research-image-modal__title {
+  flex: none;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.research-image-modal__actions[hidden] {
+  display: none;
+}
+
+.research-image-modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+}
+
+.research-image-modal__dialog.has-video-action .research-image-modal__image-wrap {
+  max-height: calc(92vh - 7.8rem);
+}
+
+.research-image-modal__dialog.has-video-action .research-image-modal__image {
+  max-height: calc(92vh - 10.1rem);
+}
+
+@media (max-width: 767.98px) {
+  .projects .category {
+    text-align: left;
+  }
+
+  .projects a#research-reference-figures .category,
+  .projects a#robotics-prototypes-evolution .category {
+    font-size: 2rem;
+    line-height: 1.05;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .projects a[data-project-category="research"] .card-img-top,
+  .projects a[data-project-category="research-reference-figures"] .card-img-top {
+    height: 240px !important;
+  }
+
+  .robotics-group-card .carousel-control-prev,
+  .robotics-group-card .carousel-control-next {
+    display: none;
+  }
+
+  .robotics-group-card .carousel-inner {
+    height: 430px;
+  }
+
+  .robotics-group-card .carousel-item {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .robotics-group-card .card-img-top {
+    height: 100%;
+    object-fit: cover;
+  }
+
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .projects .category {
+    text-align: left;
+  }
+
+  .projects a#research-reference-figures .category,
+  .projects a#robotics-prototypes-evolution .category {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .projects a[data-project-category="research"] .card-img-top,
+  .projects a[data-project-category="research-reference-figures"] .card-img-top {
+    height: 430px !important;
+  }
+
+  .robotics-group-card .carousel-control-prev,
+  .robotics-group-card .carousel-control-next {
+    display: none;
+  }
+
+  .robotics-group-card .carousel-inner {
+    height: 920px !important;
+    min-height: 920px !important;
+  }
+
+  .robotics-group-card .carousel-item {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .robotics-group-card .card-img-top {
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center top !important;
+    background-color: #111 !important;
+  }
+
+}
+
+.research-image-modal__image {
+  opacity: 0;
+  transition: opacity 220ms ease-in-out;
+}
+
+.research-image-modal__image.is-visible {
+  opacity: 1;
+}
+
+@media (max-width: 767.98px) {
+
+  .research-image-modal__footer {
+    gap: 0.42rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .projects a[data-project-category="research"] .card-img-top,
+  .projects a[data-project-category="research-reference-figures"] .card-img-top {
+    height: 220px !important;
+  }
+}
+
+/* Tablet override for Robotics cards: keep full image visible and consistent */
+@media (min-width: 600px) and (max-width: 1199.98px) {
+  .projects .robotics-group-card .carousel-inner {
+    height: 760px !important;
+    min-height: 760px !important;
+    max-height: 760px !important;
+  }
+
+  .projects .robotics-group-card .carousel-item {
+    height: 100% !important;
+    aspect-ratio: auto !important;
+  }
+
+  .projects .robotics-group-card .card-img-top {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    background-color: #111 !important;
+  }
+}

@@ -34,6 +34,32 @@ en:
   # Search window (search-setup.js) and results list (theme/_scripts/search.liquid.js);
   # English keeps the theme's own texts, so only the Spanish block lists them.
   theme_toggle: Switch between light and dark mode
+  # Projects page (theme/_includes/projects_page/grid.liquid, projects.liquid) and project
+  # pages (theme/_layouts/page.liquid). Category names show as they are in English.
+  watch_demo: Watch demo
+  slide_prev: Previous slide
+  slide_next: Next slide
+  slide_n: Slide # followed by its number
+  project_thumbnail: project thumbnail
+  code_repository: Code Repository
+  github_stars: GitHub Stars
+  back_to_projects: Back to Projects
+  figure_captions: "Figure captions:"
+  references: References
+  open_project_figure: Open project figure
+  # Image and video viewers (theme/_scripts/research-image-modal.js, teaching-image-modal.js,
+  # projects-video-modal.js)
+  viewer:
+    research_figure: Research figure # also the image title when a figure has none
+    close_image: Close image
+    previous_image: Previous image
+    next_image: Next image
+    watch_demo: Watch demo
+    project_video: Project Video
+    video_preview: Video preview
+    close_video: Close video
+    video_frame: Project video
+    open_in_youtube: Open in YouTube
 
 es:
   lang_name: Español
@@ -82,6 +108,31 @@ es:
     system: Modo del sistema
     system_description: Seguir el modo claro u oscuro del dispositivo
   theme_toggle: Cambiar entre modo claro y oscuro
+  project_categories: # the names stay in English in the project files
+    "Research & Reference Figures": Investigación y figuras de referencia
+    "Robotics Prototypes & Evolution": Prototipos robóticos y su evolución
+  watch_demo: Ver demo
+  slide_prev: Diapositiva anterior
+  slide_next: Diapositiva siguiente
+  slide_n: Diapositiva
+  project_thumbnail: miniatura del proyecto
+  code_repository: Repositorio de código
+  github_stars: Estrellas en GitHub
+  back_to_projects: Volver a Proyectos
+  figure_captions: "Pies de figura:"
+  references: Referencias
+  open_project_figure: Abrir la figura del proyecto
+  viewer:
+    research_figure: Figura de investigación
+    close_image: Cerrar imagen
+    previous_image: Imagen anterior
+    next_image: Imagen siguiente
+    watch_demo: Ver demo
+    project_video: Video del proyecto
+    video_preview: Vista previa del video
+    close_video: Cerrar video
+    video_frame: Video del proyecto
+    open_in_youtube: Abrir en YouTube
   nav:
     /projects/: Proyectos
     /publications/: Publicaciones
