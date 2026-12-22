@@ -1,5 +1,5 @@
 {% capture footer_contents %}
-  &copy; {{ site.time | date: '%Y' }} Ramiro Pl&uuml;ss{% if site.footer_text %} &middot; {{ site.footer_text }}{% endif %}
+  &copy; {{ site.time | date: '%Y' }} Ramiro Pl&uuml;ss{% assign footer_text = site.data.i18n[site.active_lang].footer_text %}{% if footer_text %} &middot; {{ footer_text }}{% endif %}
   {% if site.impressum_path %}
     <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
   {% endif %}

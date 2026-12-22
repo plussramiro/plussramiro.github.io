@@ -1,0 +1,95 @@
+# Interface text in each language (jekyll-polyglot). Templates read it as
+# site.data.i18n[site.active_lang]. Page text lives in each page's own file
+# (for example about.md and about.es.md).
+
+en:
+  lang_name: English
+  switch_to: View in English # tooltip of the EN link, shown on Spanish pages
+  selected_publications: Selected Publications
+  contact_note: >
+    Prefer email for academic inquiries, otherwise reach out via LinkedIn.<br>
+    Email: rpluss@itba.edu.ar
+  footer_text: >
+    All rights reserved &middot; Built with GitHub Pages
+  # Tooltips of the icon row on the home page: text set in socials.yml -> text shown
+  social_titles:
+    "title='Cv pdf'": "title='Download CV (PDF)'"
+  # Publication entries (bib.liquid). Per-paper text (note, additional_info,
+  # website_label) gets its Spanish version in papers.bib as note_es, etc.
+  bib_and: and
+  bib_serial_comma: true # "A, B, and C"
+  bib_in: In
+  bib_abstract: Abs
+  bib_cited_by: Cited by
+  # Navbar (header.liquid). Menu labels come from each page's title; a language
+  # can rename them in "nav", keyed by the page's permalink.
+  nav_toggle: Toggle navigation
+  nav_current: (current)
+  search: Search
+  search_shortcut: Search (Ctrl+K)
+  search_placeholder: Type to start searching
+  search_fallback_placeholder: Type to search... # backup search box, used when the main one fails to load
+  search_no_results: No results found.
+  search_nav_section: Navigation
+  # Search window (search-setup.js) and results list (theme/_scripts/search.liquid.js);
+  # English keeps the theme's own texts, so only the Spanish block lists them.
+  theme_toggle: Switch between light and dark mode
+
+es:
+  lang_name: Español
+  switch_to: Ver en español # tooltip of the ES link, shown on English pages
+  selected_publications: Publicaciones seleccionadas
+  contact_note: >
+    Para consultas académicas, preferentemente por email; si no, por LinkedIn.<br>
+    Email: rpluss@itba.edu.ar
+  footer_text: >
+    Todos los derechos reservados &middot; Hecho con GitHub Pages
+  social_titles:
+    "title='Cv pdf'": "title='Descargar CV (PDF)'"
+    "title='ITBA: PhD thesis in progress'": "title='ITBA: tesis doctoral en curso'"
+    "title='CONICET: researcher profile'": "title='CONICET: perfil de investigador'"
+  bib_and: "y"
+  bib_serial_comma: false # "A, B y C"
+  bib_in: En
+  bib_abstract: Resumen
+  bib_cited_by: Citado por
+  nav_toggle: Abrir o cerrar el menú
+  nav_current: (página actual)
+  search: Buscar
+  search_shortcut: Buscar (Ctrl+K)
+  search_placeholder: Escriba para buscar
+  search_fallback_placeholder: Escriba para buscar...
+  search_no_results: No se encontraron resultados.
+  search_nav_section: Menú
+  search_select: para elegir
+  search_navigate: para moverse
+  search_close: para cerrar
+  search_results: Resultados
+  search_sections:
+    Navigation: Menú
+    Projects: Proyectos
+    Socials: Perfiles
+    Theme: Apariencia
+  search_social_titles:
+    email: Email
+    itba_thesis: "ITBA: tesis doctoral en curso"
+    conicet_profile: "CONICET: perfil de investigador"
+  search_theme:
+    light: Modo claro
+    light_description: Usar los colores claros del sitio
+    dark: Modo oscuro
+    dark_description: Usar los colores oscuros del sitio
+    system: Modo del sistema
+    system_description: Seguir el modo claro u oscuro del dispositivo
+  theme_toggle: Cambiar entre modo claro y oscuro
+  nav:
+    /projects/: Proyectos
+    /publications/: Publicaciones
+    /research-experience/: Experiencia en investigación
+    /cv/: CV
+    /_pages/dropdown/: Más
+    /media/: Prensa
+    /repositories/: Repositorios
+    /teaching/: Docencia
+    /blog/: Blog
+    /affiliations/: Afiliaciones

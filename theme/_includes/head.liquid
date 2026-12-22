@@ -224,7 +224,14 @@
     }
   }
 </style>
-<link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+{% comment %}
+  Canonical plus hreflang links to the other language (jekyll-polyglot). Polyglot would
+  rewrite the canonical of an untranslated /es/ page to /es/...; writing it as "ferh="
+  keeps the address the tag chose (polyglot turns "ferh=" back into "href=").
+  Addresses ending in index.html (paginated blog) are written as the folder, as before.
+{% endcomment %}
+{% capture i18n_headers %}{% I18n_Headers %}{% endcapture %}
+{{ i18n_headers | replace: 'index.html"', '"' | replace: 'rel="canonical" href=', 'rel="canonical" ferh=' }}
 
 {% if site.enable_darkmode %}
   <!-- Dark Mode -->

@@ -71,7 +71,7 @@ layout: default
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">{{ site.data.i18n[site.active_lang].selected_publications }}</a>
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}
@@ -80,16 +80,19 @@ layout: default
     {% if page.social %}
       <div class="social">
         {% capture social_links_html %}{% social_links %}{% endcapture %}
+        {% comment %} Tooltips in the page's language (social_titles in i18n.yml) {% endcomment %}
+        {% for pair in site.data.i18n[site.active_lang].social_titles %}
+          {% assign social_links_html = social_links_html | replace: pair[0], pair[1] %}
+        {% endfor %}
         {% comment %} Line break before ORCID: shown only on narrow screens (see .contact-break) {% endcomment %}
         <div class="contact-icons">
           {{-
             social_links_html
-            | replace: "title='Cv pdf'", "title='Download CV (PDF)'"
             | replace: "<a href='https://orcid.org", "<br class='contact-break'><a href='https://orcid.org"
           -}}
         </div>
 
-        <div class="contact-note">{{ site.contact_note }}</div>
+        <div class="contact-note">{{ site.data.i18n[site.active_lang].contact_note }}</div>
       </div>
       <script>
         (function () {

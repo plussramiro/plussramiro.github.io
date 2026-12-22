@@ -6,15 +6,18 @@ title: Ramiro Plüss # the website title (if blank, full name will be used inste
 first_name: Ramiro
 middle_name: 
 last_name: Plüss
-contact_note: >
-  Prefer email for academic inquiries, otherwise reach out via LinkedIn.<br>
-  Email: rpluss@itba.edu.ar
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
+description: > # the ">" symbol means to ignore newlines until "keywords:"
   Personal academic website of Ramiro Plüss; computational neuroscience, robotics, and bioinspired AI.
-footer_text: >
-  All rights reserved &middot; Built with GitHub Pages
 keywords: ramiro pluss, ramiro plüss, computational neuroscience, brain network modeling, wilson-cowan, dynamic mean field, complex networks, bioinspired robotics, artificial intelligence, itba, conicet
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
+# Languages (jekyll-polyglot): English at /, Spanish at /es/. A page without a
+# Spanish version is also published under /es/ in English until it is translated.
+languages: ["en", "es"]
+default_lang: "en"
+exclude_from_localization: ["assets"]
+parallel_localization: false # fork() is not available on Windows
+fallback_canonical_to_default_lang: true # an untranslated /es/ page tells Google the English one is the original
+# Contact note and footer text are in content/_data/i18n.yml, one per language.
 icon: ramiropluss-favicon.png # circular portrait favicon from /assets/img/
 
 url: https://plussramiro.github.io # the base hostname & protocol for your site
@@ -209,6 +212,7 @@ plugins:
   - jekyll-link-attributes
   - jekyll-minifier
   - jekyll-paginate-v2
+  - jekyll-polyglot
   - jekyll-regex-replace
   - jekyll/scholar
   - jekyll-sitemap
@@ -306,6 +310,7 @@ filtered_bibtex_keywords:
     abbr,
     abstract,
     additional_info,
+    additional_info_es,
     altmetric,
     annotation,
     arxiv,
@@ -320,6 +325,7 @@ filtered_bibtex_keywords:
     hal,
     html,
     inspirehep_id,
+    note_es,
     pdf,
     pmid,
     poster,
@@ -329,6 +335,7 @@ filtered_bibtex_keywords:
     supp,
     video,
     website,
+    website_label_es,
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)

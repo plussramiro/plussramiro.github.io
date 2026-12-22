@@ -367,9 +367,26 @@
 {% if site.search_enabled %}
   <!-- Search -->
   <script type="module" src="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}"></script>
-  <ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="Type to start searching"></ninja-keys>
+  <ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="{{ site.data.i18n[site.active_lang].search_placeholder }}"></ninja-keys>
+  {% if site.active_lang and site.active_lang != site.default_lang %}
+    {% assign t = site.data.i18n[site.active_lang] %}
+    <!-- Search window texts in this language (read by search-setup.js) -->
+    <script>
+      window.alfolioSearchText = {
+        placeholder: {{ t.search_placeholder | jsonify }},
+        select: {{ t.search_select | jsonify }},
+        navigate: {{ t.search_navigate | jsonify }},
+        close: {{ t.search_close | jsonify }},
+        noResults: {{ t.search_no_results | jsonify }},
+        results: {{ t.search_results | jsonify }},
+      };
+    </script>
+    {% assign search_data_path = '/' | append: site.active_lang | append: '/assets/js/search-data.js' %}
+  {% else %}
+    {% assign search_data_path = '/assets/js/search-data.js' %}
+  {% endif %}
   <script src="{{ '/assets/js/search-setup.js' | relative_url | bust_file_cache }}"></script>
-  <script src="{{ '/assets/js/search-data.js' | relative_url }}"></script>
+  <script src="{{ search_data_path | relative_url }}"></script>
   <script src="{{ '/assets/js/shortcut-key.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 

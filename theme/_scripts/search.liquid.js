@@ -1,6 +1,22 @@
 ---
 permalink: /assets/js/search-data.js
 ---
+{%- comment -%}
+  Rendered once per language (jekyll-polyglot): /assets/js/search-data.js in English and
+  /es/assets/js/search-data.js in Spanish. Labels come from content/_data/i18n.yml and
+  internal links get the language prefix (/es/...).
+{%- endcomment -%}
+{%- assign t = site.data.i18n[site.active_lang] -%}
+{%- assign lang_prefix = '' -%}
+{%- if site.active_lang and site.active_lang != site.default_lang -%}
+  {%- assign lang_prefix = '/' | append: site.active_lang -%}
+{%- endif -%}
+{%- comment -%} Pages and projects may carry title_es / description_es next to the English text {%- endcomment -%}
+{%- assign title_key = 'title_' | append: site.active_lang -%}
+{%- assign desc_key = 'description_' | append: site.active_lang -%}
+{%- assign section_nav = t.search_sections.Navigation | default: 'Navigation' -%}
+{%- assign section_socials = t.search_sections.Socials | default: 'Socials' -%}
+{%- assign section_theme = t.search_sections.Theme | default: 'Theme' -%}
 // get the ninja-keys element
 const ninja = document.querySelector('ninja-keys');
 
@@ -12,9 +28,9 @@ ninja.data = [
   {
     id: "nav-{{ about_title | slugify }}",
     title: "{{ about_title | truncatewords: 13 }}",
-    section: "Navigation",
+    section: "{{ section_nav }}",
     handler: () => {
-      window.location.href = "{{ '/' | relative_url }}";
+      window.location.href = "{{ '/' | prepend: lang_prefix | relative_url }}";
     },
   },
   {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
@@ -24,14 +40,14 @@ ninja.data = [
         {%- for child in p.children -%}
           {%- unless child.title == 'divider' -%}
             {
-              {%- assign title = child.title | escape | strip -%}
+              {%- assign title = t.nav[child.permalink] | default: child.title | escape | strip -%}
               {%- if child.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = child.permalink -%}{%- endif -%}
               id: "dropdown-{{ title | slugify }}",
               title: "{{ title | truncatewords: 13 }}",
               description: "{{ child.description | strip_html | strip_newlines | escape | strip }}",
               section: "Dropdown",
               handler: () => {
-                window.location.href = "{{ url | relative_url }}";
+                window.location.href = "{{ url | prepend: lang_prefix | relative_url }}";
               },
             },
           {%- endunless -%}
@@ -39,14 +55,14 @@ ninja.data = [
 
       {%- else -%}
         {
-          {%- assign title = p.title | escape | strip -%}
+          {%- assign title = t.nav[p.permalink] | default: p.title | escape | strip -%}
           {%- if p.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = p.url -%}{%- endif -%}
           id: "nav-{{ title | slugify }}",
           title: "{{ title | truncatewords: 13 }}",
-          description: "{{ p.description | strip_html | strip_newlines | escape | strip }}",
-          section: "Navigation",
+          description: "{{ p[desc_key] | default: p.description | strip_html | strip_newlines | escape | strip }}",
+          section: "{{ section_nav }}",
           handler: () => {
-            window.location.href = "{{ url | relative_url }}";
+            window.location.href = "{{ url | prepend: lang_prefix | relative_url }}";
           },
         },
       {%- endif -%}
@@ -68,11 +84,11 @@ ninja.data = [
         section: "Posts",
         handler: () => {
           {% if post.redirect == blank %}
-            window.location.href = "{{ post.url | relative_url }}";
+            window.location.href = "{{ post.url | prepend: lang_prefix | relative_url }}";
           {% elsif post.redirect contains '://' %}
             window.open("{{ post.redirect }}", "_blank");
           {% else %}
-            window.location.href = "{{ post.redirect | relative_url }}";
+            window.location.href = "{{ post.redirect | prepend: lang_prefix | relative_url }}";
           {% endif %}
         },
       },
@@ -85,15 +101,17 @@ ninja.data = [
           {%- if item.inline -%}
             {%- assign title = item.content | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
           {%- else -%}
-            {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
+            {%- assign item_title = item[title_key] | default: item.title -%}
+            {%- assign title = item_title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
           {%- endif -%}
           id: "{{ collection.label }}-{{ title | slugify }}",
           title: '{{ title | escape | emojify | truncatewords: 13 }}',
-          description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
-          section: "{{ collection.label | capitalize }}",
+          description: "{{ item[desc_key] | default: item.description | strip_html | strip_newlines | escape | strip }}",
+          {%- assign section = collection.label | capitalize %}
+          section: "{{ t.search_sections[section] | default: section }}",
           {%- unless item.inline -%}
             handler: () => {
-              window.location.href = "{{ item.url | relative_url }}";
+              window.location.href = "{{ item.url | prepend: lang_prefix | relative_url }}";
             },
           {%- endunless -%}
         },
@@ -102,6 +120,7 @@ ninja.data = [
   {%- endfor -%}
   {%- if site.socials_in_search -%}
     {%- for social in site.data.socials -%}
+      {%- assign social_key = social[0] -%}
       {%- case social[0] -%}
         {%- when "acm_id" -%}
           {%- assign social_id = "social-acm" -%}
@@ -301,8 +320,8 @@ ninja.data = [
       {%- endcase -%}
       {
         id: '{{ social_id }}',
-        title: '{{ social_title }}',
-        section: 'Socials',
+        title: '{{ t.search_social_titles[social_key] | default: social_title }}',
+        section: '{{ section_socials }}',
         handler: () => {
           window.open({{ social_url }}, "_blank");
         },
@@ -312,27 +331,27 @@ ninja.data = [
   {%- if site.enable_darkmode -%}
     {
       id: 'light-theme',
-      title: 'Change theme to light',
-      description: 'Change the theme of the site to Light',
-      section: 'Theme',
+      title: '{{ t.search_theme.light | default: 'Change theme to light' }}',
+      description: '{{ t.search_theme.light_description | default: 'Change the theme of the site to Light' }}',
+      section: '{{ section_theme }}',
       handler: () => {
         setThemeSetting("light");
       },
     },
     {
       id: 'dark-theme',
-      title: 'Change theme to dark',
-      description: 'Change the theme of the site to Dark',
-      section: 'Theme',
+      title: '{{ t.search_theme.dark | default: 'Change theme to dark' }}',
+      description: '{{ t.search_theme.dark_description | default: 'Change the theme of the site to Dark' }}',
+      section: '{{ section_theme }}',
       handler: () => {
         setThemeSetting("dark");
       },
     },
     {
       id: 'system-theme',
-      title: 'Use system default theme',
-      description: 'Change the theme of the site to System Default',
-      section: 'Theme',
+      title: '{{ t.search_theme.system | default: 'Use system default theme' }}',
+      description: '{{ t.search_theme.system_description | default: 'Change the theme of the site to System Default' }}',
+      section: '{{ section_theme }}',
       handler: () => {
         setThemeSetting("system");
       },

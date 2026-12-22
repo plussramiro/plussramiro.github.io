@@ -73,6 +73,15 @@
     }
   })();
 </script>
+{% assign t = site.data.i18n[site.active_lang] %}
+{% comment %} Per-paper text in the page's language: note_es, additional_info_es and website_label_es in papers.bib {% endcomment %}
+{% assign lang_suffix = '_' | append: site.active_lang %}
+{% assign note_key = 'note' | append: lang_suffix %}
+{% assign info_key = 'additional_info' | append: lang_suffix %}
+{% assign label_key = 'website_label' | append: lang_suffix %}
+{% assign entry_note = entry[note_key] | default: entry.note %}
+{% assign entry_additional_info = entry[info_key] | default: entry.additional_info %}
+{% assign entry_website_label = entry[label_key] | default: entry.website_label %}
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
@@ -153,9 +162,10 @@
 
         {%- if forloop.length > 1 -%}
           {% if forloop.first == false -%}
-            {%- if forloop.length > 2 %}, {% elsif forloop.length == 2 %}  {% endif %}
+            {%- comment %} No comma before the last "and" where the language does not use one (Spanish "y") {% endcomment -%}
+            {%- if forloop.length > 2 %}{% if forloop.last and t.bib_serial_comma == false and author_array_limit == author_array_size %} {% else %}, {% endif %}{% elsif forloop.length == 2 %}  {% endif %}
           {%- endif %}
-          {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
+          {%- if forloop.last and author_array_limit == author_array_size %}{{ t.bib_and }} {% endif -%}
         {% endif %}
         {%- if author_is_self -%}
           <em>
@@ -227,7 +237,7 @@
     {% if entry.type == 'article' %}
       {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
-      {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
+      {% capture entrytype %}<em>{{ t.bib_in }} {{ entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
     {% else %}
@@ -244,8 +254,8 @@
     {% if entry.location %}
       {% capture entrytype %}{{ entrytype }}{{ ", " }}{{ entry.location }}{% endcapture %}
     {% endif -%}
-    {% if entry.additional_info %}
-      {% capture entrytype %}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+    {% if entry_additional_info %}
+      {% capture entrytype %}{{ entrytype }}{{ entry_additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
     {% endif %}
     {% capture hook_exists %}{% file_exists _includes/hook/bib.liquid %}{% endcapture %}
     {% if hook_exists == 'true' %}
@@ -257,7 +267,7 @@
       {{ periodical | strip }}
     </div>
     <div class="periodical">
-      {{ entry.note | strip }}
+      {{ entry_note | strip }}
     </div>
 
     <!-- Links/Buttons -->
@@ -280,7 +290,7 @@
           class="abstract btn btn-sm z-depth-0"
           role="button"
           onclick="return window.__alfolioToggleBibSection(this, 'abstract');"
-        >Abs</a>
+        >{{ t.bib_abstract }}</a>
       {% endif %}
       {% if entry.doi %}
         <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
@@ -354,7 +364,7 @@
       {% endif %}
       {% if entry.website %}
         <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">
-          {{ entry.website_label | default: 'Website' }}
+          {{ entry_website_label | default: 'Website' }}
         </a>
       {% endif %}
       {% if site.enable_publication_badges.google_scholar and entry.google_scholar_id %}
@@ -381,7 +391,7 @@
         <a href="{{ scholar_link }}" class="btn btn-sm z-depth-0 scholar-link" role="button" title="Google Scholar">
           <i class="ai ai-google-scholar" aria-hidden="true"></i>
           {%- if citation_count > 0 -%}
-            Cited by {{ citation_count }}
+            {{ t.bib_cited_by }} {{ citation_count }}
           {%- else -%}
             Scholar
           {%- endif -%}
